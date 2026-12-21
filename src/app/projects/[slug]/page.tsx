@@ -5,6 +5,7 @@ import { projects } from "@/data/profile";
 import { Container, Button } from "@/components/ui";
 import { Scene } from "@/components/three/Scene";
 import { Preview } from "@/components/three/Preview";
+import { Gallery } from "@/components/sections/Gallery";
 export const generateStaticParams = () =>
   projects.map(({ slug }) => ({ slug }));
 export default async function Study({
@@ -19,26 +20,14 @@ export default async function Study({
   return (
     <Container>
       <article className="study">
-        <Link className="accent" href="/#work">
+        <Link className="accent" data-back="" href="/#work">
           ↖ Selected work
         </Link>
+        <small className="project-index">Project 0{projects.indexOf(p)+1} / 0{projects.length}</small>
         <h1>{p.name}</h1>
-        <p>{p.overview}</p>
-        <small>{p.stack}</small>
+        <p className="lead">{p.overview}</p>
+        <small className="tools">{p.stack}</small>
         {!p.url && <Preview slug={slug}/>}
-        {p.concept && (
-          <figure>
-            <Image
-              src={"/projects/" + slug + ".png"}
-              alt={p.concept}
-              width={1536}
-              height={1024}
-            />
-            <figcaption>
-              AI-generated interface concept · {p.concept}
-            </figcaption>
-          </figure>
-        )}
         {p.url && (
           <>
             <Scene name="devices" />
@@ -51,9 +40,23 @@ export default async function Study({
             <p>{value}</p>
           </section>
         ))}
+        <section>
+          <h2 className="label">{p.url?"System architecture":"How it works"}</h2>
+          <ol className="diagram">{p.flow.map((node,i)=><li key={node}>
+          {i>0&&<svg viewBox="0 0 100 12" aria-hidden><path d="M0 6H96" stroke="currentColor"/><path className="pulse" d="M0 6H96" strokeWidth="3" stroke="var(--lime)"/><path d="M90 1L98 6L90 11" stroke="var(--lime)" fill="none"/></svg>}
+          <span>{node}</span></li>)}</ol>
+        </section>
+        {p.url&&<Gallery/>}
+        {p.concept && <figure>
+            <Image src={"/projects/" + slug + ".png"} alt={p.concept} width={1536} height={1024}/>
+            <figcaption>AI-generated interface concept · {p.concept}</figcaption>
+          </figure>}
+        <div className="study-links">
+        <Link className="accent" data-back="" href="/#work">↖ Selected work</Link>
         <Link className="accent" href={"/projects/" + next.slug}>
           Next project · {next.name} ↗
         </Link>
+        </div>
       </article>
     </Container>
   );

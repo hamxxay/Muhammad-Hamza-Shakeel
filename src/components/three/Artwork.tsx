@@ -5,6 +5,7 @@ function Gallery({ alternate }: { alternate: boolean }) {
       {[0, 1, 2].map((i) => (
         <g
           key={i}
+          className={i===(alternate?1:0)?"chosen":""}
           transform={
             "translate(" +
             (38 + i * 226) +
@@ -62,7 +63,7 @@ function Kitchen({ alternate }: { alternate: boolean }) {
       <g transform="rotate(-11 350 190)">
         <rect x="242" y="48" width="229" height="315" rx="22" fill="#637b46" />
       </g>
-      <g transform="rotate(6 370 200)">
+      <g className="recipe" transform="rotate(6 370 200)">
         <rect x="260" y="22" width="229" height="346" rx="30" fill="#faf6e9" />
         <text x="285" y="65" fill="#274633" fontWeight="bold">
           Smart Kitchen
@@ -120,7 +121,7 @@ function Workflow({ alternate }: { alternate: boolean }) {
   return (
     <>
       {["Hot", "Warm", "Cold"].map((s, i) => (
-        <g key={s}>
+        <g className="branch" key={s}>
           <path
             className="flow"
             d={`M140 196H328 C480 196 436 ${72 + i * 124} 564 ${72 + i * 124}`}
@@ -177,7 +178,7 @@ function Solar({ alternate }: { alternate: boolean }) {
         <circle cx="159" cy="95" r="49" fill="#ffd64e" />
       </g>
       <path d="M170 239V314M124 315H224" stroke="#85898e" strokeWidth="13" />
-      <g transform="translate(93 137) skewX(-22)">
+      <g className="panel" transform="translate(93 137) skewX(-22)">
         <rect width="249" height="125" fill="#636f73" />
         {Array.from({ length: 32 }, (_, i) => (
           <rect
@@ -244,6 +245,8 @@ export default function Artwork({
       fill="white"
       fontSize="23"
       role="img"
+      data-art={slug}
+      data-alt={alternate}
       aria-labelledby={id}
     >
       <title id={id}>{slug.replaceAll("-", " ")} illustration</title>

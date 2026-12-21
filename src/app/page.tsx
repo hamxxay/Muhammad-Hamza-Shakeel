@@ -12,6 +12,8 @@ import { Scene } from "@/components/three/Scene";
 import { Footer } from "@/components/layout/Footer";
 import { Work } from "@/components/sections/Work";
 import { Activity } from "@/components/sections/Activity";
+import { Marquee } from "@/components/sections/Showcase";
+import { GraduationCap,Award } from "lucide-react";
 export default function Home() {
   return (
     <Container>
@@ -46,7 +48,7 @@ export default function Home() {
       <Divider />
       <section className="skills">
         <h2 className="label">Technical skills</h2>
-        <TechnologyIcons />
+        <Marquee><TechnologyIcons /></Marquee>
         <details>
           <summary>More skills</summary>
           {Object.entries(p.skills).map(([k, v]) => (
@@ -69,14 +71,14 @@ export default function Home() {
       <section className="credentials grid-base">
         <div>
           <Heading>Education</Heading>
-          <h3>{p.degree[0]}</h3>
-          {p.degree.slice(1).join(" · ")}
+          <h3><GraduationCap aria-hidden/>{p.degree[0]}</h3>
+          <p>{p.degree.slice(1).join(" · ")}</p>
         </div>
         <div>
           <Heading>Certifications</Heading>
           {p.certificates.map(([title, org]) => (
             <div key={title}>
-              <h3>{title}</h3>
+              <h3><Award aria-hidden/>{title}</h3>
               {org}
             </div>
           ))}

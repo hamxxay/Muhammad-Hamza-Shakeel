@@ -1,7 +1,7 @@
 # Phase 3 plan
 
 1. Implemented Lenis, ScrollTrigger, session intro, desktop cursor, dialog navigation and scene progress in MotionRoot.tsx, effects.ts, motion.css, Navigation.tsx and three. Native touch and keyboard scrolling remain available. Typecheck, lint and mobile Work anchor passed. Next wire the reveal targets and previews.
-2. Add marquees, portfolio previews, case-study flows, route transitions and career animations.
+2. Added Showcase.tsx, Gallery.tsx, typed project flows, the shared project template, career reveals and the marquee. Existing illustrations serve both pointer and inline previews. Typecheck, lint, inline preview, Art Auction and browser return passed. Next integrate activity and finish interaction checks.
 3. Connect GitHub, animate the footer and check keyboard, motion preferences, touch and routes in Chrome before the production build.
 
 ## Phase 2 complete
