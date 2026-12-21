@@ -13,22 +13,28 @@ import { Footer } from "@/components/layout/Footer";
 import { Work } from "@/components/sections/Work";
 import { Activity } from "@/components/sections/Activity";
 import { Marquee } from "@/components/sections/Showcase";
-import { GraduationCap,Award } from "lucide-react";
+import { GraduationCap, Award } from "lucide-react";
 export default function Home() {
   return (
     <Container>
       <section className="hero grid-base">
         <Reveal>
           <h1>
-            <span className="mask"><span>{p.name.split(" ")[0]}</span></span>{" "}
-            <span className="mask"><span>{p.name.slice(p.name.indexOf(" ") + 1)}</span></span>
+            <span className="mask">
+              <span>{p.name.split(" ")[0]}</span>
+            </span>{" "}
+            <span className="mask">
+              <span>{p.name.slice(p.name.indexOf(" ") + 1)}</span>
+            </span>
           </h1>
           <p>
             <span>{p.title}</span>
             <span>{p.location}</span>
           </p>
           <div className="flex flex-wrap items-center gap-x-5">
-            <Button href="#work">View work <span>↘</span></Button>
+            <Button href="#work">
+              View work <span>↘</span>
+            </Button>
             <a download href="/documents/CV_Hamza.pdf">
               Download CV <span>↓</span>
             </a>
@@ -41,14 +47,25 @@ export default function Home() {
       <section id="about" className="grid-base">
         <Reveal>
           <h2 className="label">About me</h2>
-          <p>{p.about.split(" ").map((word,i)=><span key={i} data-key={["web","mobile","deployment."].includes(word)}>{word}{" "}</span>)}</p>
+          <p>
+            {p.about.split(" ").map((word, i) => (
+              <span
+                key={i}
+                data-key={["web", "mobile", "deployment."].includes(word)}
+              >
+                {word}{" "}
+              </span>
+            ))}
+          </p>
         </Reveal>
         <Scene name="stack" />
       </section>
       <Divider />
       <section className="skills">
         <h2 className="label">Technical skills</h2>
-        <Marquee><TechnologyIcons /></Marquee>
+        <Marquee>
+          <TechnologyIcons />
+        </Marquee>
         <details>
           <summary>More skills</summary>
           {Object.entries(p.skills).map(([k, v]) => (
@@ -71,14 +88,20 @@ export default function Home() {
       <section className="credentials grid-base">
         <div>
           <Heading>Education</Heading>
-          <h3><GraduationCap aria-hidden/>{p.degree[0]}</h3>
+          <h3>
+            <GraduationCap aria-hidden />
+            {p.degree[0]}
+          </h3>
           <p>{p.degree.slice(1).join(" · ")}</p>
         </div>
         <div>
           <Heading>Certifications</Heading>
           {p.certificates.map(([title, org]) => (
             <div key={title}>
-              <h3><Award aria-hidden/>{title}</h3>
+              <h3>
+                <Award aria-hidden />
+                {title}
+              </h3>
               {org}
             </div>
           ))}

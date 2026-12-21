@@ -31,6 +31,7 @@ class Boundary extends Component<{ children: ReactNode; fail: () => void }> {
 export function Scene({ name }: { name: SceneName }) {
   const root = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [index, select] = useState(name === "office" ? 0 : -1);
@@ -50,9 +51,16 @@ export function Scene({ name }: { name: SceneName }) {
     if (!probe) return;
     probe.getExtension("WEBGL_lose_context")?.loseContext();
     function sync() {
-      const enabled = visible && !reduced.matches && !document.hidden;
+      const motion =
+        !reduced.matches &&
+        !document.documentElement.hasAttribute("data-paused");
+      const enabled = visible && motion && !document.hidden;
       setActive(enabled);
-      if (!enabled) setReady(false);
+      if (enabled) setMounted(true);
+      if (!motion) {
+        setMounted(false);
+        setReady(false);
+      }
     }
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -61,10 +69,12 @@ export function Scene({ name }: { name: SceneName }) {
     observer.observe(root.current!);
     reduced.addEventListener("change", sync);
     document.addEventListener("visibilitychange", sync);
+    document.documentElement.addEventListener("motionchange", sync);
     return () => {
       observer.disconnect();
       reduced.removeEventListener("change", sync);
       document.removeEventListener("visibilitychange", sync);
+      document.documentElement.removeEventListener("motionchange", sync);
     };
   }, []);
   const live = ready && active && !failed;
@@ -106,9 +116,10 @@ export function Scene({ name }: { name: SceneName }) {
         setHover(-1);
       }}
     >
-      {active && !failed && (
+      {mounted && !failed && (
         <Boundary fail={() => setFailed(true)}>
           <View
+            active={active}
             name={name}
             index={index}
             hover={hover}
@@ -123,7 +134,7 @@ export function Scene({ name }: { name: SceneName }) {
       {live &&
         labels.map((label, i) => (
           <button
-            key={label}
+            key={i}
             ref={(el) => {
               controls.current[i] = el;
             }}

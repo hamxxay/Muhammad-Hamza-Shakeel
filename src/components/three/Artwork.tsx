@@ -5,7 +5,7 @@ function Gallery({ alternate }: { alternate: boolean }) {
       {[0, 1, 2].map((i) => (
         <g
           key={i}
-          className={i===(alternate?1:0)?"chosen":""}
+          className={i === (alternate ? 1 : 0) ? "chosen" : ""}
           transform={
             "translate(" +
             (38 + i * 226) +

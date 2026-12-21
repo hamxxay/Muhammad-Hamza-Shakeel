@@ -7,3 +7,7 @@
 - worknest-admin.webp and worknest-org.webp are illustrative reconstructions of the supplied dashboard and staff chart, using sample figures and roles. Layouts reference the owner's WorkNest_FE frontend, including staff-org-chart.css. No live staff or account records are included.
 - public/projects/art-auction.png and smart-kitchen.png remain the generated Phase 1 UI concepts. Artwork.tsx contains original SVG illustrations, including an illustrative solar comparison with no measured values.
 - artifacts/session-2 contains review captures. Responsive full-page captures use the reduced-motion posters. Named closeups use live scenes.
+## Phase 3
+- public/favicon.ico wraps a 64px rasterization of the existing src/app/icon.svg for browsers that request the conventional path.
+- artifacts/session-3 contains targeted Chrome screenshots and a short WebM interaction recording. Project diagrams use typed project facts, inline SVG and the existing scene and preview assets. No additional artwork downloads.
+- GitHub activity is fetched from GitHub for the verified profile. Public calendar counts can differ from private profile views.

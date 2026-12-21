@@ -4,7 +4,7 @@ export interface Project {
   line: string;
   stack: string;
   overview: string;
-  flow: [string,string,string];
+  flow: [string, string, string];
   sections: Record<string, string>;
   url?: string;
   concept?: string;

@@ -1,16 +1,23 @@
 import { ArrowUpRight } from "lucide-react";
 import { profile as p } from "@/data/profile";
+import { Preferences } from "./Preferences";
 export function Footer() {
   const mail = "mailto:" + p.email;
   return (
     <footer id="contact">
       <div className="contact">
         <h2>
-          <span className="mask"><span>Let’s build</span></span>{" "}
-          <span className="mask"><span>together.{" "}
-          <a aria-label="Email me" href={mail}>
-            <ArrowUpRight />
-          </a></span></span>
+          <span className="mask">
+            <span>Let’s build</span>
+          </span>{" "}
+          <span className="mask">
+            <span>
+              together.{" "}
+              <a aria-label="Email me" href={mail}>
+                <ArrowUpRight />
+              </a>
+            </span>
+          </span>
         </h2>
         <svg aria-hidden className="wave" viewBox="0 0 724 240">
           {Array.from({ length: 30 }, (_, i) => (
@@ -32,8 +39,11 @@ export function Footer() {
         <a href={mail}>Email ↗</a>
         <a href={p.linkedin}>LinkedIn ↗</a>
         <a href={p.github}>GitHub ↗</a>
-        <a href="#top">Back to top <span>↑</span></a>
+        <a href="#top">
+          Back to top <span>↑</span>
+        </a>
       </div>
+      <Preferences />
     </footer>
   );
 }

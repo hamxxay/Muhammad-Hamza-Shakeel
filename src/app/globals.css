@@ -423,7 +423,9 @@ details p {
   background: radial-gradient(circle, #ffffff17 45%, transparent 48%) 0 0 /
     min(1.75vw, 27px) min(1.75vw, 27px);
 }
-.heat span {
+.heat button {
+  min-height:0;
+  width:100%;
   aspect-ratio: 1;
   background: var(--lime);
   border-radius: 3px;

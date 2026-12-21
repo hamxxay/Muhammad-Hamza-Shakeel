@@ -49,7 +49,7 @@ export const jobs: Job[] = [
 export const projects: Project[] = [
   {
     slug: "worknest",
-    flow:["Angular web app","REST APIs","SQL Server"],
+    flow: ["Angular web app", "REST APIs", "SQL Server"],
     name: "WorkNest",
     line: "Live multi-branch workspace booking platform.",
     stack: "Angular · SQL Server · REST APIs",
@@ -60,17 +60,19 @@ export const projects: Project[] = [
       Role: "I designed, built and deployed the platform, from the database schema to the frontend.",
       Challenge:
         "A desk number only makes sense within a branch and its seating plan. WorkNest needs to match each booking with an available desk or office in the right location.",
-      Solution:"I built a booking workflow around configurable seat layouts. Administrators manage spaces by branch, and WorkNest assigns desks or offices automatically.",
+      Solution:
+        "I built a booking workflow around configurable seat layouts. Administrators manage spaces by branch, and WorkNest assigns desks or offices automatically.",
       Architecture:
         "The Angular frontend communicates with a REST API layer backed by a relational SQL Server database.",
       Features:
         "The staff portal brings bookings, quotations, rent schedules and billing into one place. Its dashboard shows occupancy and active bookings, and the staff chart shows reporting relationships.",
-      Outcome:"I deployed WorkNest as a live booking platform for multiple coworking branches.",
+      Outcome:
+        "I deployed WorkNest as a live booking platform for multiple coworking branches.",
     },
   },
   {
     slug: "art-auction",
-    flow:["Flutter marketplace","Supabase","PostgreSQL"],
+    flow: ["Flutter marketplace", "Supabase", "PostgreSQL"],
     name: "Art Auction",
     line: "Real-time bidding · Flutter & Supabase",
     stack: "Flutter · Supabase (PostgreSQL)",
@@ -87,7 +89,7 @@ export const projects: Project[] = [
   },
   {
     slug: "smart-kitchen",
-    flow:["Groceries & filters","Edamam REST API","Recipe matches"],
+    flow: ["Groceries & filters", "Edamam REST API", "Recipe matches"],
     name: "Smart Kitchen",
     line: "Recipe recommendations · Flutter & Firebase",
     stack: "Flutter · Firebase · Edamam REST API · GetX",
@@ -105,7 +107,7 @@ export const projects: Project[] = [
   },
   {
     slug: "whatsapp-lead-qualification",
-    flow:["WhatsApp Cloud API","n8n classification","Google Sheets"],
+    flow: ["WhatsApp Cloud API", "n8n classification", "Google Sheets"],
     name: "WhatsApp Lead Qualification",
     line: "n8n · WhatsApp Cloud API",
     stack: "n8n · WhatsApp Cloud API · Google Sheets",
@@ -120,7 +122,7 @@ export const projects: Project[] = [
   },
   {
     slug: "solar-energy-forecasting",
-    flow:["Five years of data","Stacking & voting","Solar forecast"],
+    flow: ["Five years of data", "Stacking & voting", "Solar forecast"],
     name: "Solar Energy Forecasting",
     line: "12% lower MAE vs. baseline",
     stack: "Python · scikit-learn · Pandas",

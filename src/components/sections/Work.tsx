@@ -2,7 +2,7 @@ import Link from "next/link";
 import { projects } from "@/data/profile";
 import { Heading, ProjectRow } from "../ui";
 import { Scene } from "../three/Scene";
-import { Rows,InlinePreview } from "./Showcase";
+import { Rows, InlinePreview } from "./Showcase";
 export function Work() {
   const [p, ...rest] = projects;
   return (
@@ -22,12 +22,14 @@ export function Work() {
           </Link>
         </div>
       </article>
-      <Rows>{rest.map((item, i) => (
-        <div key={item.slug} className="project-line">
-          <ProjectRow project={item} index={i + 2} />
-          <InlinePreview name={item.name} slug={item.slug}/>
-        </div>
-      ))}</Rows>
+      <Rows>
+        {rest.map((item, i) => (
+          <div key={item.slug} className="project-line">
+            <ProjectRow project={item} index={i + 2} />
+            <InlinePreview name={item.name} slug={item.slug} />
+          </div>
+        ))}
+      </Rows>
     </section>
   );
 }

@@ -2,5 +2,6 @@ node_modules/
 .next/
 .scratch/
 .env*
+!.env.example
 *.tsbuildinfo
 next-env.d.ts

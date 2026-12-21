@@ -7,6 +7,7 @@ import { office } from "./office";
 import { stack, devices } from "./products";
 import type { SceneName } from "./Scene";
 type Props = {
+  active: boolean;
   name: SceneName;
   index: number;
   hover: number;
@@ -89,7 +90,11 @@ function Model({
     m.x = T.MathUtils.damp(m.x, pointer.current.x, 4, dt);
     m.y = T.MathUtils.damp(m.y, pointer.current.y, 4, dt);
     const angle =
-      yaw + m.x * 0.061 + 0.006 * Math.sin(time * 0.62) + 0.036 * (1 - intro) + (name==="office"?scroll*.052:0);
+      yaw +
+      m.x * 0.061 +
+      0.006 * Math.sin(time * 0.62) +
+      0.036 * (1 - intro) +
+      (name === "office" ? scroll * 0.052 : 0);
     const elevation = pitch - m.y * 0.036 + 0.003 * Math.sin(time * 0.4);
     camera.zoom =
       (size.width / width) * (0.955 + 0.045 * intro + 0.018 * scroll);
@@ -143,8 +148,9 @@ export default function View(props: Props) {
   const Content = props.name === "devices" ? Screens : Model;
   return (
     <Canvas
+      frameloop={props.active ? "always" : "never"}
       orthographic
-      shadows={shadow}
+      shadows={shadow ? "percentage" : false}
       dpr={[1, [1, 1.25, 1.65][tier]]}
       gl={{ alpha: true, antialias: tier > 0, powerPreference: "low-power" }}
       fallback={null}

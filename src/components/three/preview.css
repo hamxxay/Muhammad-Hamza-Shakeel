@@ -67,13 +67,54 @@
     transform: none;
   }
 }
-.preview [data-art=art-auction]>g,.preview .recipe{transition:translate .5s,rotate .5s;transform-origin:center;transform-box:fill-box}
-.preview [data-art=art-auction]>.chosen{translate:0 -12px}
-.preview [data-alt=true] .recipe{rotate:-13deg;translate:-18px 0}
-.preview .branch circle,.preview [data-art=solar-energy-forecasting]>circle{animation:signal 3s ease-in-out infinite}
-.preview .branch:nth-of-type(2) circle,.preview circle:nth-of-type(2){animation-delay:1s}
-.preview .branch:nth-of-type(3) circle,.preview circle:nth-of-type(3){animation-delay:2s}
-.preview [data-alt=true] .branch path{stroke-width:6;animation-duration:.9s}
-.preview .panel{animation:tilt 5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
-@keyframes tilt{to{rotate:4deg}}
-@keyframes signal{0%,50%,100%{opacity:1}28%{opacity:.28}}
+.preview [data-art="art-auction"] > g,
+.preview .recipe {
+  transition:
+    translate 0.5s,
+    rotate 0.5s;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.preview [data-art="art-auction"] > .chosen {
+  translate: 0 -12px;
+}
+.preview [data-alt="true"] .recipe {
+  rotate: -13deg;
+  translate: -18px 0;
+}
+.preview .branch circle,
+.preview [data-art="solar-energy-forecasting"] > circle {
+  animation: signal 3s ease-in-out infinite;
+}
+.preview .branch:nth-of-type(2) circle,
+.preview circle:nth-of-type(2) {
+  animation-delay: 1s;
+}
+.preview .branch:nth-of-type(3) circle,
+.preview circle:nth-of-type(3) {
+  animation-delay: 2s;
+}
+.preview [data-alt="true"] .branch path {
+  stroke-width: 6;
+  animation-duration: 0.9s;
+}
+.preview .panel {
+  animation: tilt 5s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+@keyframes tilt {
+  to {
+    rotate: 4deg;
+  }
+}
+@keyframes signal {
+  0%,
+  50%,
+  100% {
+    opacity: 1;
+  }
+  28% {
+    opacity: 0.28;
+  }
+}

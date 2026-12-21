@@ -12,11 +12,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={GeistSans.className} suppressHydrationWarning>
       <body id="top">
-        <script dangerouslySetInnerHTML={{__html:`try{if(location.pathname==='/'&&!location.hash&&!sessionStorage.getItem('mhs-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('mhs-intro','1');document.documentElement.dataset.intro='';setTimeout(()=>delete document.documentElement.dataset.intro,2500)}}catch{}`}}/>
-        <div className="intro" aria-hidden="true"><div className="logo">MHS<span>.</span></div></div>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(location.pathname==='/'&&!location.hash&&!sessionStorage.getItem('mhs-intro')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){sessionStorage.setItem('mhs-intro','1');document.documentElement.dataset.intro='';setTimeout(()=>delete document.documentElement.dataset.intro,2500)}}catch{}`,
+          }}
+        />
+        <div className="intro" aria-hidden="true">
+          <div className="logo">
+            MHS<span>.</span>
+          </div>
+        </div>
         <Navigation />
         {children}
-        <MotionRoot/>
+        <MotionRoot />
       </body>
     </html>
   );
