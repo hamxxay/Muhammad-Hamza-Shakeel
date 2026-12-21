@@ -18,19 +18,17 @@ export default function Home() {
       <section className="hero grid-base">
         <Reveal>
           <h1>
-            {p.name.split(" ")[0]}
-            <br />
-            {p.name.slice(p.name.indexOf(" ") + 1)}
+            <span className="mask"><span>{p.name.split(" ")[0]}</span></span>{" "}
+            <span className="mask"><span>{p.name.slice(p.name.indexOf(" ") + 1)}</span></span>
           </h1>
           <p>
-            {p.title}
-            <br />
-            {p.location}
+            <span>{p.title}</span>
+            <span>{p.location}</span>
           </p>
           <div className="flex flex-wrap items-center gap-x-5">
-            <Button href="#work">View work ↘</Button>
+            <Button href="#work">View work <span>↘</span></Button>
             <a download href="/documents/CV_Hamza.pdf">
-              Download CV ↓
+              Download CV <span>↓</span>
             </a>
           </div>
         </Reveal>
@@ -41,7 +39,7 @@ export default function Home() {
       <section id="about" className="grid-base">
         <Reveal>
           <h2 className="label">About me</h2>
-          <p>{p.about}</p>
+          <p>{p.about.split(" ").map((word,i)=><span key={i} data-key={["web","mobile","deployment."].includes(word)}>{word}{" "}</span>)}</p>
         </Reveal>
         <Scene name="stack" />
       </section>

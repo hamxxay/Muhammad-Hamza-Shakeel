@@ -105,7 +105,7 @@ export function stack() {
           T.PlaneGeometry,
           T.MeshBasicMaterial
         >;
-        glow.material.opacity = active ? 0.95 : 0.66;
+        glow.material.opacity = active ? 0.95 : 0.66 - f.scroll * .35;
         anchors[i].copy(p.position);
         anchors[i].y += 0.15;
       });
@@ -186,11 +186,16 @@ export function devices(textures: T.Texture[], low: boolean) {
     anchors,
     update: (index: number, t: number, f: Frame) => {
       const focus = index === 1 ? t : 0;
+      const stage = index===-1 && f.scroll>.56 && f.scroll<.87;
       screen.material.map =
-        index === 0 ? textures[2] : index === 2 ? textures[3] : textures[0];
-      screen.material.color.setScalar(0.56 + 0.44 * t);
+        index === 0 || stage ? textures[2] : index === 2 ? textures[3] : textures[0];
+      const fade=index===-1?Math.min(1,Math.abs(f.scroll-.56)*18,Math.abs(f.scroll-.87)*18):1;
+      screen.material.color.setScalar((0.56 + 0.44 * t)*(.6+.4*fade));
+      const separate=Math.sin(f.scroll*Math.PI);
+      phone.position.z=2.57+separate*.44;
+      laptop.position.x=.66+(1-f.intro)*.42;
       const delay = ease((f.intro - 0.22) / 0.78);
-      phone.position.x = -3 + focus * 0.87 + f.pointer * 0.17;
+      phone.position.x = -3 + focus * 0.87 + f.pointer * 0.17 - separate*.21;
       phone.position.y =
         -0.05 +
         0.068 * Math.sin(f.time * 1.31) -

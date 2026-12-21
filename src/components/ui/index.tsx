@@ -17,7 +17,7 @@ export function Button(props: ComponentProps<"a">) {
   return <a className="action" {...props} />;
 }
 export function Heading({ children }: { children: ReactNode }) {
-  return <h2 data-title="">{children}</h2>;
+  return <h2 data-title=""><span className="mask"><span>{children}</span></span></h2>;
 }
 export function Divider() {
   return <hr />;

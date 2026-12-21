@@ -89,7 +89,7 @@ function Model({
     m.x = T.MathUtils.damp(m.x, pointer.current.x, 4, dt);
     m.y = T.MathUtils.damp(m.y, pointer.current.y, 4, dt);
     const angle =
-      yaw + m.x * 0.061 + 0.006 * Math.sin(time * 0.62) + 0.036 * (1 - intro);
+      yaw + m.x * 0.061 + 0.006 * Math.sin(time * 0.62) + 0.036 * (1 - intro) + (name==="office"?scroll*.052:0);
     const elevation = pitch - m.y * 0.036 + 0.003 * Math.sin(time * 0.4);
     camera.zoom =
       (size.width / width) * (0.955 + 0.045 * intro + 0.018 * scroll);
