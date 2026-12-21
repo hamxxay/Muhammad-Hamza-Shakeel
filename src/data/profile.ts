@@ -52,11 +52,11 @@ export const projects: Project[] = [
     slug: "worknest",
     flow: ["Angular web app", "REST APIs", "SQL Server"],
     name: "WorkNest",
-    line: "Live multi-branch workspace booking platform.",
+    line: "Coworking space management platform with a fully integrated CRM.",
     stack: "Angular · SQL Server · REST APIs",
     url: "https://worknestpk.com/",
     overview:
-      "WorkNest handles desk and office bookings for coworking spaces across multiple branches.",
+      "WorkNest combines a fully integrated CRM with desk and office booking across multiple coworking branches.",
     sections: {
       Role: "I designed, built and deployed the platform, from the database schema to the frontend.",
       Challenge:
@@ -66,9 +66,9 @@ export const projects: Project[] = [
       Architecture:
         "The Angular frontend communicates with a REST API layer backed by a relational SQL Server database.",
       Features:
-        "The staff portal brings bookings, quotations, rent schedules and billing into one place. Its dashboard shows occupancy and active bookings, and the staff chart shows reporting relationships.",
+        "Staff use the CRM to track leads and manage customer relationships. In the same portal, they manage quotations, bookings, rent schedules and billing. The dashboard shows occupancy and active bookings, and the staff chart shows reporting relationships.",
       Outcome:
-        "I deployed WorkNest as a live booking platform for multiple coworking branches.",
+        "I deployed WorkNest across multiple coworking branches so staff can manage customer relationships and workspace bookings in one place.",
     },
   },
   {
