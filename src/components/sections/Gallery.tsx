@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
+import { asset } from "@/lib/site";
 const screens = [
   ["1440", "Website", "WorkNest public homepage"],
   ["390", "Mobile", "WorkNest mobile homepage"],
@@ -36,7 +37,7 @@ export function Gallery() {
           unoptimized
           fill
           alt={caption}
-          src={"/projects/worknest-" + id + ".webp"}
+          src={asset("/projects/worknest-" + id + ".webp")}
         />
       </motion.div>
       <figcaption aria-live="polite">{caption}</figcaption>

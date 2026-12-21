@@ -6,6 +6,7 @@ import { dispose, ease } from "./materials";
 import { office } from "./office";
 import { stack, devices } from "./products";
 import type { SceneName } from "./Scene";
+import { asset } from "@/lib/site";
 type Props = {
   active: boolean;
   name: SceneName;
@@ -34,10 +35,10 @@ function quality() {
 type ModelProps = Props & { tier: number; textures?: T.Texture[] };
 function Screens(props: ModelProps) {
   const textures = useTexture([
-    "/projects/worknest-1440.webp",
-    "/projects/worknest-390.webp",
-    "/projects/worknest-admin.webp",
-    "/projects/worknest-org.webp",
+    asset("/projects/worknest-1440.webp"),
+    asset("/projects/worknest-390.webp"),
+    asset("/projects/worknest-admin.webp"),
+    asset("/projects/worknest-org.webp"),
   ]);
   return <Model {...props} textures={textures} />;
 }
@@ -154,15 +155,17 @@ export default function View(props: Props) {
       dpr={[1, [1, 1.25, 1.65][tier]]}
       gl={{ alpha: true, antialias: tier > 0, powerPreference: "low-power" }}
       fallback={null}
-      onCreated={({ gl }) =>
+      onCreated={({ gl }) => {
+        // Error checks force synchronous program links on every material.
+        gl.debug.checkShaderErrors = process.env.NODE_ENV !== "production";
         gl.domElement.addEventListener(
           "webglcontextlost",
           () => {
             if (gl.domElement.isConnected) props.fail();
           },
           { once: true },
-        )
-      }
+        );
+      }}
     >
       <hemisphereLight args={["#fffafa", "#938d88", 1.11]} />
       <directionalLight

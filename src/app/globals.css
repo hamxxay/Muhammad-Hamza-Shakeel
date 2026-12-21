@@ -218,7 +218,7 @@ figcaption {
   right: -3%;
   width: 70%;
   aspect-ratio: 510/325;
-  background-image: url(/images/office.webp);
+  background-image: url("../../public/images/office.webp");
 }
 .hero [data-reveal] {
   pointer-events: none;
@@ -264,7 +264,7 @@ figcaption {
 .stack {
   grid-column: span 5;
   aspect-ratio: 280/266;
-  background-image: url(/images/stack.webp);
+  background-image: url("../../public/images/stack.webp");
 }
 .skills {
   padding-block: 1.7em 1em;
@@ -331,7 +331,7 @@ details p {
 }
 .devices {
   aspect-ratio: 513/322;
-  background-image: url(/images/devices.webp);
+  background-image: url("../../public/images/devices.webp");
 }
 .feature .devices {
   position: absolute;
@@ -390,6 +390,17 @@ details p {
 }
 .job small {
   margin-left: auto;
+}
+.job .tag {
+  display: inline-block;
+  margin-left: 0.75em;
+  padding: 0.15em 0.6em;
+  border: 1px solid var(--lime);
+  border-radius: 99px;
+  color: var(--lime);
+  font-size: 0.75em;
+  line-height: 1.4;
+  vertical-align: 0.1em;
 }
 .job strong,
 .credentials h3 {
@@ -681,4 +692,18 @@ details p {
   .heat {
     gap: 1px;
   }
+}
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 0.7em 1.1em;
+  background: var(--lime);
+  color: var(--color-midnight);
+  font-weight: 600;
+  translate: 0 -200%;
+}
+.skip:focus {
+  translate: 0;
 }

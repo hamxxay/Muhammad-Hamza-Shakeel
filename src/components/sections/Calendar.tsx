@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import type { Contribution } from "@/types";
+import { asset } from "@/lib/site";
 const format = new Intl.DateTimeFormat("en", {
   month: "short",
   day: "numeric",
@@ -28,7 +29,7 @@ export function Calendar() {
       ([entry]) => {
         if (!entry.isIntersecting) return;
         watch.disconnect();
-        fetch("/api/activity", { signal: cancel.signal })
+        fetch(asset("/api/activity"), { signal: cancel.signal })
           .then((r) => r.json())
           .then((res) => set(res.days?.length ? res.days : null))
           .catch(() => {

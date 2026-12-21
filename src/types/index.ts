@@ -19,4 +19,5 @@ export type Job = [
   company: string,
   dates: string,
   details: string,
+  type?: string,
 ];

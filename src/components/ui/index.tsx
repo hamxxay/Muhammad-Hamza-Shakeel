@@ -11,7 +11,11 @@ import {
 import type { Project, Job } from "@/types";
 import type { ComponentProps, ReactNode } from "react";
 export function Container({ children }: { children: ReactNode }) {
-  return <main className="shell">{children}</main>;
+  return (
+    <main className="shell" id="content">
+      {children}
+    </main>
+  );
 }
 export function Button(props: ComponentProps<"a">) {
   return <a className="action" {...props} />;
@@ -46,7 +50,7 @@ export function ProjectRow({
   );
 }
 export function TimelineItem({
-  job: [role, company, time, details],
+  job: [role, company, time, details, type],
 }: {
   job: Job;
 }) {
@@ -57,6 +61,7 @@ export function TimelineItem({
           <strong>{role}</strong>
           <br />
           {company}
+          {type && <span className="tag">{type}</span>}
         </span>
         <small>{time}</small>
       </summary>

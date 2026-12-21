@@ -8,6 +8,8 @@ const browser = await chromium.launch({
   args: ["--enable-unsafe-swiftshader"],
 });
 const errors = [];
+const homeAnchor = (hash) => (url) =>
+  url.pathname.replace(/\/$/, "") === (process.env.BASE_PATH || "") && url.hash === hash;
 async function start(width, height, reduced = false) {
   const p = await browser.newPage({
     baseURL: process.env.PREVIEW_URL || "http://localhost:3000",
@@ -31,7 +33,7 @@ async function start(width, height, reduced = false) {
     await p.route("**/api/activity", (r) =>
       r.fulfill({ json: { days: null } }),
     );
-  await p.goto("/");
+  await p.goto((process.env.BASE_PATH || "") + "/");
   await p.waitForFunction(() => document.fonts.status === "loaded");
   return p;
 }
@@ -74,8 +76,8 @@ async function check(p, width) {
       true,
     );
     await find("header>button").tap();
-    await p.locator('dialog a[href="/#about"]').tap();
-    await p.waitForURL("**/#about");
+    await p.locator('dialog a[href$="#about"]').tap();
+    await p.waitForURL(homeAnchor("#about"));
     await p.waitForTimeout(1300);
     assert.equal(await p.locator("dialog[open]").count(), 0);
     await view(p, ".hero");
@@ -113,7 +115,7 @@ async function check(p, width) {
   await find(".marquee button").click();
   await view(p, ".hero");
   await find(".hero .action").click();
-  await p.waitForURL("**/#work");
+  await p.waitForURL(homeAnchor("#work"));
   await p.waitForTimeout(1300);
   const offset = await find("#work").evaluate(
     (el) => el.getBoundingClientRect().top,
@@ -144,7 +146,7 @@ async function check(p, width) {
   await p.waitForURL("**/projects/art-auction");
   await find(".diagram").waitFor();
   await p.goBack();
-  await p.waitForURL("**/#work");
+  await p.waitForURL(homeAnchor("#work"));
   await p.waitForTimeout(900);
   assert.ok(
     Math.abs(y - (await p.evaluate(() => scrollY))) < 20,
@@ -176,7 +178,7 @@ async function check(p, width) {
           : ".study-links a:last-child",
       ).click();
     }
-    await p.waitForURL("**/#work");
+    await p.waitForURL(homeAnchor("#work"));
   }
   await view(p, ".job");
   const summary = find(".job summary");

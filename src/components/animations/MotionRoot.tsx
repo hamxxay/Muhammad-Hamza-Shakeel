@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { choreograph, desktop, wave } from "./effects";
+import { base } from "@/lib/site";
 
 export function MotionRoot() {
   const path = usePathname();
@@ -38,7 +39,7 @@ export function MotionRoot() {
     let sections: HTMLElement[] = [];
     let height = 0;
     const links = Array.from(
-      header.querySelectorAll<HTMLAnchorElement>('nav a[href^="/#"]'),
+      header.querySelectorAll<HTMLAnchorElement>('nav a[href*="#"]'),
     );
     function track() {
       const top = Math.max(0, scrollY),
@@ -123,10 +124,11 @@ export function MotionRoot() {
         a.hasAttribute("download")
       )
         return;
-      if (a.pathname !== path) {
+      const route = a.pathname.slice(base.length) || "/";
+      if (route !== path) {
         back.current = a.hasAttribute("data-back");
-        if (path === "/" && a.pathname.startsWith("/projects/")) {
-          origin.current = { y: scrollY, slug: a.pathname.split("/").pop()! };
+        if (path === "/" && route.startsWith("/projects/")) {
+          origin.current = { y: scrollY, slug: route.split("/").pop()! };
         }
         return;
       }

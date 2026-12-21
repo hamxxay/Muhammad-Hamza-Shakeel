@@ -63,6 +63,7 @@ dialog nav a:nth-child(n + 5) {
 dialog nav a:nth-child(5) {
   margin-top: 5vh;
 }
+main:focus,
 main section:focus,
 footer:focus,
 body:focus,

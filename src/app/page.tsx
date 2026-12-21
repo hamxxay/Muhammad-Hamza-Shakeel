@@ -14,9 +14,29 @@ import { Work } from "@/components/sections/Work";
 import { Activity } from "@/components/sections/Activity";
 import { Marquee } from "@/components/sections/Showcase";
 import { GraduationCap, Award } from "lucide-react";
+import { asset, siteUrl } from "@/lib/site";
+import type { Metadata } from "next";
+export const metadata: Metadata = { alternates: { canonical: "/" } };
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: p.name,
+  jobTitle: p.title,
+  description: p.about,
+  url: siteUrl.href,
+  address: { "@type": "PostalAddress", addressLocality: p.location },
+  alumniOf: { "@type": "CollegeOrUniversity", name: p.degree[1] },
+  sameAs: [p.github, p.linkedin],
+};
 export default function Home() {
   return (
     <Container>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(person).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="hero grid-base">
         <Reveal>
           <h1>
@@ -35,7 +55,7 @@ export default function Home() {
             <Button href="#work">
               View work <span>↘</span>
             </Button>
-            <a download href="/documents/CV_Hamza.pdf">
+            <a download href={asset("/documents/CV_Hamza.pdf")}>
               Download CV <span>↓</span>
             </a>
           </div>

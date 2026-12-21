@@ -1,0 +1,209 @@
+{
+  "base": "http://localhost:3001",
+  "overflow": [],
+  "axe": [],
+  "seo": [
+    {
+      "route": "/",
+      "status": 200,
+      "title": "Muhammad Hamza Shakeel — Associate Software Engineer",
+      "description": "I build web and mobile apps, from database design to deployment.",
+      "canonical": "http://localhost:3000",
+      "ogTitle": "Muhammad Hamza Shakeel — Associate Software Engineer",
+      "ogImage": "http://localhost:3000/opengraph-image?5826b255b86447a5",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 1
+    },
+    {
+      "route": "/projects/worknest",
+      "status": 200,
+      "title": "WorkNest case study · Muhammad Hamza Shakeel",
+      "description": "WorkNest handles desk and office bookings for coworking spaces across multiple branches.",
+      "canonical": "http://localhost:3000/projects/worknest",
+      "ogTitle": "WorkNest case study",
+      "ogImage": "http://localhost:3000/opengraph-image?5826b255b86447a5",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/projects/art-auction",
+      "status": 200,
+      "title": "Art Auction case study · Muhammad Hamza Shakeel",
+      "description": "A mobile marketplace where artists can sell artwork and buyers can bid in real time.",
+      "canonical": "http://localhost:3000/projects/art-auction",
+      "ogTitle": "Art Auction case study",
+      "ogImage": "http://localhost:3000/opengraph-image?5826b255b86447a5",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/projects/smart-kitchen",
+      "status": 200,
+      "title": "Smart Kitchen case study · Muhammad Hamza Shakeel",
+      "description": "Smart Kitchen suggests recipes based on groceries people already have.",
+      "canonical": "http://localhost:3000/projects/smart-kitchen",
+      "ogTitle": "Smart Kitchen case study",
+      "ogImage": "http://localhost:3000/opengraph-image?5826b255b86447a5",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/projects/whatsapp-lead-qualification",
+      "status": 200,
+      "title": "WhatsApp Lead Qualification case study · Muhammad Hamza Shakeel",
+      "description": "An automated workflow sorts incoming WhatsApp inquiries by lead priority.",
+      "canonical": "http://localhost:3000/projects/whatsapp-lead-qualification",
+      "ogTitle": "WhatsApp Lead Qualification case study",
+      "ogImage": "http://localhost:3000/opengraph-image?5826b255b86447a5",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/projects/solar-energy-forecasting",
+      "status": 200,
+      "title": "Solar Energy Forecasting case study · Muhammad Hamza Shakeel",
+      "description": "An ensemble model forecasts solar generation using five years of historical data.",
+      "canonical": "http://localhost:3000/projects/solar-energy-forecasting",
+      "ogTitle": "Solar Energy Forecasting case study",
+      "ogImage": "http://localhost:3000/opengraph-image?5826b255b86447a5",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/missing-page",
+      "status": 404,
+      "title": "404: This page could not be found.",
+      "description": "I build web and mobile apps, from database design to deployment.",
+      "ogTitle": "Muhammad Hamza Shakeel — Associate Software Engineer",
+      "ogImage": "http://localhost:3000/opengraph-image?5826b255b86447a5",
+      "twitter": "summary_large_image",
+      "robots": "noindex",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/robots.txt",
+      "status": 200,
+      "type": "text/plain"
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "type": "application/xml"
+    },
+    {
+      "route": "/opengraph-image",
+      "status": 200,
+      "type": "image/png"
+    }
+  ],
+  "perf": [
+    {
+      "profile": "desktop",
+      "route": "/",
+      "fcp": 280,
+      "lcp": 292,
+      "cls": 0,
+      "tbt": 757,
+      "load": 361,
+      "jsKB": 500,
+      "totalKB": 841,
+      "requests": 24
+    },
+    {
+      "profile": "desktop",
+      "route": "/projects/worknest",
+      "fcp": 212,
+      "lcp": 212,
+      "cls": 0,
+      "tbt": 502,
+      "load": 284,
+      "jsKB": 508,
+      "totalKB": 1096,
+      "requests": 27
+    },
+    {
+      "profile": "desktop",
+      "route": "/projects/art-auction",
+      "fcp": 96,
+      "lcp": 96,
+      "cls": 0,
+      "tbt": 0,
+      "load": 137,
+      "jsKB": 261,
+      "totalKB": 359,
+      "requests": 21
+    },
+    {
+      "profile": "mobile-4xcpu-fast4g",
+      "route": "/",
+      "fcp": 1508,
+      "lcp": 2852,
+      "cls": 0.0017,
+      "tbt": 2284,
+      "load": 3183,
+      "jsKB": 500,
+      "totalKB": 841,
+      "requests": 24
+    },
+    {
+      "profile": "mobile-4xcpu-fast4g",
+      "route": "/projects/worknest",
+      "fcp": 1140,
+      "lcp": 2696,
+      "cls": 0,
+      "tbt": 1710,
+      "load": 2698,
+      "jsKB": 508,
+      "totalKB": 714,
+      "requests": 23
+    },
+    {
+      "profile": "mobile-4xcpu-fast4g",
+      "route": "/projects/art-auction",
+      "fcp": 1088,
+      "lcp": 1088,
+      "cls": 0,
+      "tbt": 509,
+      "load": 2584,
+      "jsKB": 261,
+      "totalKB": 386,
+      "requests": 22
+    }
+  ],
+  "errors": [],
+  "keyboard": [
+    {
+      "width": 390,
+      "cls": "skip",
+      "top": 12,
+      "target": "content"
+    },
+    {
+      "width": 1440,
+      "cls": "skip",
+      "top": 12,
+      "target": "content"
+    }
+  ]
+}

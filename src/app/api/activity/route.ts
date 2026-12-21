@@ -7,6 +7,10 @@ const query = `query Calendar($login:String!){
  weeks{contributionDays{date contributionCount contributionLevel}}
  } } }
 }`;
+// Static at build (required for the GitHub Pages export); `next start`
+// regenerates it every eight hours.
+export const dynamic = "force-static";
+export const revalidate = 28800;
 const ttl = 8 * 60 * 60;
 async function load() {
   const token = process.env.GITHUB_TOKEN;
@@ -20,7 +24,6 @@ async function load() {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({ query, variables: { login } }),
-        cache: "no-store",
         signal: AbortSignal.timeout(4500),
       });
       if (response.ok) {
@@ -44,7 +47,6 @@ async function load() {
       {
         headers: { "Accept-Language": "en" },
         signal: AbortSignal.timeout(5500),
-        cache: "no-store",
       },
     );
     if (response.ok)

@@ -1,7 +1,7 @@
 import type { Job, Project } from "@/types";
 export const profile = {
   name: "Muhammad Hamza Shakeel",
-  title: "Associate Software Engineer",
+  title: "Full Stack Software Engineer",
   location: "Islamabad, Pakistan",
   about: "I build web and mobile apps, from database design to deployment.",
   email: "Hamza.muhammad9181@gmail.com",
@@ -44,6 +44,7 @@ export const jobs: Job[] = [
     "AEO Pakistan",
     "Oct 2022 – Present",
     "I coordinate exam-day logistics and handle test materials securely under international testing protocols.",
+    "Part-time",
   ],
 ];
 export const projects: Project[] = [

@@ -26,7 +26,7 @@ export function Preview({ slug }: { slug: string }) {
       <button
         type="button"
         aria-pressed={alternate}
-        aria-label="Toggle illustration detail"
+        title="Toggle illustration detail"
         onClick={() => toggle(!alternate)}
       >
         {visible && <Artwork slug={slug} alternate={alternate} />}

@@ -4,36 +4,38 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postbuild": "node scripts/pages-export.mjs",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit",
     "responsive": "node scripts/responsive.mjs"
   },
   "dependencies": {
+    "@gsap/react": "latest",
+    "@react-three/drei": "latest",
+    "@react-three/fiber": "latest",
+    "geist": "latest",
+    "gsap": "latest",
+    "lenis": "latest",
+    "lucide-react": "latest",
+    "motion": "latest",
     "next": "16",
     "react": "19",
     "react-dom": "19",
-    "gsap": "latest",
-    "@gsap/react": "latest",
-    "motion": "latest",
-    "lenis": "latest",
-    "three": "latest",
-    "@react-three/fiber": "latest",
-    "@react-three/drei": "latest",
-    "lucide-react": "latest",
     "simple-icons": "11",
-    "geist": "latest"
+    "three": "latest"
   },
   "devDependencies": {
-    "typescript": "5",
+    "@tailwindcss/postcss": "4",
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "@types/three": "latest",
+    "axe-core": "^4.14.1",
     "eslint": "9",
     "eslint-config-next": "16",
-    "tailwindcss": "4",
-    "@tailwindcss/postcss": "4",
     "playwright": "latest",
+    "tailwindcss": "4",
+    "typescript": "5",
     "vitest": "latest"
   }
 }

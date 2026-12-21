@@ -30,8 +30,8 @@ try {
       fullPage: true,
     });
     if (width < 700) {
-      await page.locator("header button").click();
-      await page.locator("nav a").first().click();
+      await page.locator("header > button").click();
+      await page.locator("dialog nav a").first().click();
       await page.waitForURL("**/#work");
     }
     await page.locator("summary").first().click();

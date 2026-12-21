@@ -1,0 +1,209 @@
+{
+  "base": "http://localhost:3002",
+  "overflow": [],
+  "axe": [],
+  "seo": [
+    {
+      "route": "/",
+      "status": 200,
+      "title": "Muhammad Hamza Shakeel — Full Stack Software Engineer",
+      "description": "I build web and mobile apps, from database design to deployment.",
+      "canonical": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/",
+      "ogTitle": "Muhammad Hamza Shakeel — Full Stack Software Engineer",
+      "ogImage": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/opengraph-image.png",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 1
+    },
+    {
+      "route": "/projects/worknest",
+      "status": 200,
+      "title": "WorkNest case study · Muhammad Hamza Shakeel",
+      "description": "WorkNest handles desk and office bookings for coworking spaces across multiple branches.",
+      "canonical": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/projects/worknest",
+      "ogTitle": "WorkNest case study",
+      "ogImage": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/opengraph-image.png",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/projects/art-auction",
+      "status": 200,
+      "title": "Art Auction case study · Muhammad Hamza Shakeel",
+      "description": "A mobile marketplace where artists can sell artwork and buyers can bid in real time.",
+      "canonical": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/projects/art-auction",
+      "ogTitle": "Art Auction case study",
+      "ogImage": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/opengraph-image.png",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/projects/smart-kitchen",
+      "status": 200,
+      "title": "Smart Kitchen case study · Muhammad Hamza Shakeel",
+      "description": "Smart Kitchen suggests recipes based on groceries people already have.",
+      "canonical": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/projects/smart-kitchen",
+      "ogTitle": "Smart Kitchen case study",
+      "ogImage": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/opengraph-image.png",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/projects/whatsapp-lead-qualification",
+      "status": 200,
+      "title": "WhatsApp Lead Qualification case study · Muhammad Hamza Shakeel",
+      "description": "An automated workflow sorts incoming WhatsApp inquiries by lead priority.",
+      "canonical": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/projects/whatsapp-lead-qualification",
+      "ogTitle": "WhatsApp Lead Qualification case study",
+      "ogImage": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/opengraph-image.png",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/projects/solar-energy-forecasting",
+      "status": 200,
+      "title": "Solar Energy Forecasting case study · Muhammad Hamza Shakeel",
+      "description": "An ensemble model forecasts solar generation using five years of historical data.",
+      "canonical": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/projects/solar-energy-forecasting",
+      "ogTitle": "Solar Energy Forecasting case study",
+      "ogImage": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/opengraph-image.png",
+      "twitter": "summary_large_image",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/missing-page",
+      "status": 404,
+      "title": "404: This page could not be found.",
+      "description": "I build web and mobile apps, from database design to deployment.",
+      "ogTitle": "Muhammad Hamza Shakeel — Full Stack Software Engineer",
+      "ogImage": "https://hamxxay.github.io/Muhammad-Hamza-Shakeel/opengraph-image.png",
+      "twitter": "summary_large_image",
+      "robots": "noindex",
+      "lang": "en",
+      "h1": 1,
+      "imagesWithoutAlt": 0,
+      "jsonLd": 0
+    },
+    {
+      "route": "/robots.txt",
+      "status": 200,
+      "type": "text/plain"
+    },
+    {
+      "route": "/sitemap.xml",
+      "status": 200,
+      "type": "application/xml"
+    },
+    {
+      "route": "/opengraph-image.png",
+      "status": 200,
+      "type": "image/png"
+    }
+  ],
+  "perf": [
+    {
+      "profile": "desktop",
+      "route": "/",
+      "fcp": 340,
+      "lcp": 340,
+      "cls": 0,
+      "tbt": 400,
+      "load": 223,
+      "jsKB": 1682,
+      "totalKB": 2153,
+      "requests": 24
+    },
+    {
+      "profile": "desktop",
+      "route": "/projects/worknest",
+      "fcp": 188,
+      "lcp": 188,
+      "cls": 0,
+      "tbt": 225,
+      "load": 198,
+      "jsKB": 1700,
+      "totalKB": 2509,
+      "requests": 28
+    },
+    {
+      "profile": "desktop",
+      "route": "/projects/art-auction",
+      "fcp": 88,
+      "lcp": 88,
+      "cls": 0,
+      "tbt": 0,
+      "load": 117,
+      "jsKB": 776,
+      "totalKB": 1074,
+      "requests": 22
+    },
+    {
+      "profile": "mobile-4xcpu-fast4g",
+      "route": "/",
+      "fcp": 1916,
+      "lcp": 3784,
+      "cls": 0.0014,
+      "tbt": 422,
+      "load": 6249,
+      "jsKB": 758,
+      "totalKB": 1229,
+      "requests": 23
+    },
+    {
+      "profile": "mobile-4xcpu-fast4g",
+      "route": "/projects/worknest",
+      "fcp": 1180,
+      "lcp": 4360,
+      "cls": 0,
+      "tbt": 292,
+      "load": 5396,
+      "jsKB": 776,
+      "totalKB": 1051,
+      "requests": 22
+    },
+    {
+      "profile": "mobile-4xcpu-fast4g",
+      "route": "/projects/art-auction",
+      "fcp": 1280,
+      "lcp": 1280,
+      "cls": 0,
+      "tbt": 403,
+      "load": 5546,
+      "jsKB": 776,
+      "totalKB": 1074,
+      "requests": 22
+    }
+  ],
+  "errors": [],
+  "keyboard": [
+    {
+      "width": 390,
+      "cls": "skip",
+      "top": 12,
+      "target": "content"
+    },
+    {
+      "width": 1440,
+      "cls": "skip",
+      "top": 12,
+      "target": "content"
+    }
+  ]
+}

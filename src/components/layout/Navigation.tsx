@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import { animate, stagger } from "motion";
 import Link from "next/link";
 import { profile } from "@/data/profile";
+import { asset } from "@/lib/site";
 const names = ["Work", "About", "Experience", "Contact"];
 export default function Navigation() {
   const modal = useRef<HTMLDialogElement>(null);
@@ -115,7 +116,7 @@ export default function Navigation() {
             </a>
             <a
               download
-              href="/documents/CV_Hamza.pdf"
+              href={asset("/documents/CV_Hamza.pdf")}
               onClick={() => close(true)}
             >
               Download CV ↓

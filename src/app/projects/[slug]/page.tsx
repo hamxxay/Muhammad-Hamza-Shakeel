@@ -1,3 +1,4 @@
+import type { Metadata, ResolvingMetadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -6,8 +7,40 @@ import { Container, Button } from "@/components/ui";
 import { Scene } from "@/components/three/Scene";
 import { Preview } from "@/components/three/Preview";
 import { Gallery } from "@/components/sections/Gallery";
+import { asset } from "@/lib/site";
 export const generateStaticParams = () =>
   projects.map(({ slug }) => ({ slug }));
+export const dynamicParams = false;
+export async function generateMetadata(
+  { params }: { params: Promise<{ slug: string }> },
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const { slug } = await params;
+  const p = projects.find((item) => item.slug === slug);
+  if (!p) return {};
+  const { openGraph, twitter } = await parent;
+  const title = p.name + " case study";
+  const path = "/projects/" + slug;
+  return {
+    title,
+    description: p.overview,
+    alternates: { canonical: path },
+    openGraph: {
+      type: "article",
+      siteName: openGraph?.siteName,
+      title,
+      description: p.overview,
+      url: path,
+      images: openGraph?.images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: p.overview,
+      images: twitter?.images,
+    },
+  };
+}
 export default async function Study({
   params,
 }: {
@@ -48,8 +81,8 @@ export default async function Study({
         </section>
         {p.url&&<Gallery/>}
         {p.concept && <figure>
-            <Image src={"/projects/" + slug + ".png"} alt={p.concept} width={1536} height={1024}/>
-            <figcaption>AI-generated interface concept · {p.concept}</figcaption>
+            <Image src={asset("/projects/" + slug + ".webp")} alt={p.concept} width={1536} height={1024} sizes="(max-width: 1087px) 92vw, 1000px"/>
+            <figcaption>{p.concept}</figcaption>
           </figure>}
         <div className="study-links">
         <Link className="accent" data-back="" href="/#work">↖ Selected work</Link>

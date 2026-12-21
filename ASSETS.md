@@ -5,9 +5,13 @@
 - public/images/{office,stack,devices}.webp are transparent renders from those models. With localhost:3000 running, use node scripts/posters.mjs to regenerate them in Chrome. The capture page fixes the animation clock. No image service is required.
 - public/projects/worknest-1440.webp and worknest-390.webp are captures of the public https://worknestpk.com/ homepage at 1440×918 and 390×805 on 21 Dec 2026. WorkNest retains rights to its branding and site imagery.
 - worknest-admin.webp and worknest-org.webp are illustrative reconstructions of the supplied dashboard and staff chart, using sample figures and roles. Layouts reference the owner's WorkNest_FE frontend, including staff-org-chart.css. No live staff or account records are included.
-- public/projects/art-auction.png and smart-kitchen.png remain the generated Phase 1 UI concepts. Artwork.tsx contains original SVG illustrations, including an illustrative solar comparison with no measured values.
+- public/projects/art-auction.webp and smart-kitchen.webp are WebP conversions of the AI-generated Phase 1 interface concepts. The published captions describe each interface. Artwork.tsx contains original SVG illustrations, including an illustrative solar comparison with no measured values.
 - artifacts/session-2 contains review captures. Responsive full-page captures use the reduced-motion posters. Named closeups use live scenes.
 ## Phase 3
 - public/favicon.ico wraps a 64px rasterization of the existing src/app/icon.svg for browsers that request the conventional path.
 - artifacts/session-3 contains targeted Chrome screenshots and a short WebM interaction recording. Project diagrams use typed project facts, inline SVG and the existing scene and preview assets. No additional artwork downloads.
 - GitHub activity is fetched from GitHub for the verified profile. Public calendar counts can differ from private profile views.
+
+## Phase 4
+- public/opengraph-image.png is the shared social preview for the home page and case studies.
+- artifacts/session-4 contains the original production audit (production.json), the Pages audit (audit.json), and review captures of the social preview and Part-time tag.
