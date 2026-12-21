@@ -145,7 +145,7 @@ try {
     });
     report.seo.push({ route, status: response.status(), ...data });
   }
-  for (const file of ["/robots.txt", "/sitemap.xml", "/opengraph-image.png"]) {
+  for (const file of ["/robots.txt", "/sitemap.xml", "/social-card.png"]) {
     const response = await raw.request.get(prefix + file);
     report.seo.push({
       route: file,

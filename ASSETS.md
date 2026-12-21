@@ -13,5 +13,5 @@
 - GitHub activity is fetched from GitHub for the verified profile. Public calendar counts can differ from private profile views.
 
 ## Phase 4
-- public/opengraph-image.png is the shared social preview for the home page and case studies.
+- src/app/social-card.png/route.tsx generates the shared 1200 × 630 social preview at build time from src/data/profile.ts and the installed Geist fonts.
 - artifacts/session-4 contains the original production audit (production.json), the Pages audit (audit.json), and review captures of the social preview and Part-time tag.

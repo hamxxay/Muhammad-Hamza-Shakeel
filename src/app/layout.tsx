@@ -8,7 +8,7 @@ import "./motion.css";
 import { MotionRoot } from "@/components/animations/MotionRoot";
 const title = profile.name + " — " + profile.title;
 const image = {
-  url: "/opengraph-image.png",
+  url: "/social-card.png",
   width: 1200,
   height: 630,
   alt: title + ", " + profile.location,
