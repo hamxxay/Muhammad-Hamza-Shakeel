@@ -1,4 +1,5 @@
 # Motion handoff
+Phase 2 owns local camera damping, desk routing, layer and device entrances and idle motion. For Phase 3, update dataset.progress on the relevant [data-scene] node in a single ScrollTrigger callback. Use 0 for rest and 1 for maximum depth, assembled layers or raised phone. Avoid a second canvas loop. Preview.tsx accepts slug and handles its own visibility.
 Use scoped refs. Preserve layout and keyboard access. Skip motion under reduced motion and restore native scroll on teardown.
 01. Initial loading — body, keep content readable
 02. Stagger type — h1 and data-title

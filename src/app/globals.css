@@ -151,32 +151,89 @@ figcaption {
   color: black;
 }
 .scene {
-  background-image: url(/images/homepage-mockup.png);
-  background-repeat: no-repeat;
+  position: relative;
+  background: center/contain no-repeat;
+}
+.scene[data-live="true"] {
+  background-image: none;
+}
+.scene > div {
+  position: absolute !important;
+  inset: 0;
   pointer-events: none;
+}
+.scene button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-width: 44px;
+  min-height: 44px;
+  width: 14%;
+  height: 17%;
+  touch-action: pan-y pinch-zoom;
+  border-radius: 14px;
+}
+.stack button {
+  width: 62%;
+  height: 18%;
+}
+.devices button {
+  width: 49%;
+  height: 56%;
+}
+.devices button + button {
+  width: 18%;
+}
+.scene-label {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  background: #090b0fee;
+  color: var(--lime);
+  font-size: 14px;
+  padding: 0.5em 1em;
+  border-radius: 1.3em;
+  pointer-events: none;
+  width: max-content;
+  max-width: 94%;
+}
+.scene-label:empty {
+  display: none;
+}
+.scene[data-live="true"] > div {
+  animation: appear 0.65s ease-out;
+}
+@keyframes appear {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
 }
 .office {
   position: absolute;
   bottom: 0;
   right: -3%;
-  width: 76%;
+  width: 70%;
   aspect-ratio: 510/325;
-  background-size: 141.96% auto;
-  background-position: 98.13% 2.166%;
-  clip-path: polygon(
-    0 62%,
-    20% 46%,
-    20% 24%,
-    59% 0,
-    68% 6%,
-    74% 2%,
-    100% 12%,
-    100% 71%,
-    73% 82%,
-    39% 100%,
-    25% 100%,
-    0 85%
-  );
+  background-image: url(/images/office.webp);
+}
+.hero [data-reveal] {
+  pointer-events: none;
+}
+.hero [data-reveal] a {
+  pointer-events: auto;
+}
+.hero small {
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  .scene.office {
+    position: relative;
+    right: auto;
+  }
 }
 .hero small {
   position: absolute;
@@ -207,9 +264,7 @@ figcaption {
 .stack {
   grid-column: span 5;
   aspect-ratio: 280/266;
-  background-size: 258.57% auto;
-  background-position: 89% 20.04%;
-  mask-image: radial-gradient(ellipse 65% 66%, black 74%, transparent);
+  background-image: url(/images/stack.webp);
 }
 .skills {
   padding-block: 1.7em 1em;
@@ -276,25 +331,7 @@ details p {
 }
 .devices {
   aspect-ratio: 513/322;
-  background-size: 141.13% auto;
-  background-position: 92.89% 45.135%;
-  clip-path: polygon(
-    37% 0,
-    100% 0,
-    100% 100%,
-    0 100%,
-    0 76%,
-    10% 76%,
-    10% 13%,
-    34% 13%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 10%,
-    #000 94%,
-    transparent
-  );
+  background-image: url(/images/devices.webp);
 }
 .feature .devices {
   position: absolute;
@@ -567,7 +604,12 @@ details p {
   }
   .feature > div:last-child {
     width: 100%;
+    margin-bottom: 0;
     padding-bottom: 75%;
+    pointer-events: none;
+  }
+  .feature a {
+    pointer-events: auto;
   }
   .icons li:last-child {
     grid-column: 2;

@@ -1,0 +1,9 @@
+# Portfolio assets
+
+- references/homepage-mockup.png is the supplied composition reference. The live scenes no longer sample the PNG. The original CV is copied to public/documents/CV_Hamza.pdf.
+- src/components/three/office.ts, products.ts and materials.ts generate the original office, neon route, glass plates, icons, furniture and devices. No external models, HDRIs or model licenses were needed. Three, Fiber and Drei are MIT licensed.
+- public/images/{office,stack,devices}.webp are transparent renders from those models. With localhost:3000 running, use node scripts/posters.mjs to regenerate them in Chrome. The capture page fixes the animation clock. No image service is required.
+- public/projects/worknest-1440.webp and worknest-390.webp are captures of the public https://worknestpk.com/ homepage at 1440×918 and 390×805 on 21 Dec 2026. WorkNest retains rights to its branding and site imagery.
+- worknest-admin.webp and worknest-org.webp are illustrative reconstructions of the supplied dashboard and staff chart, using sample figures and roles. Layouts reference the owner's WorkNest_FE frontend, including staff-org-chart.css. No live staff or account records are included.
+- public/projects/art-auction.png and smart-kitchen.png remain the generated Phase 1 UI concepts. Artwork.tsx contains original SVG illustrations, including an illustrative solar comparison with no measured values.
+- artifacts/session-2 contains review captures. Responsive full-page captures use the reduced-motion posters. Named closeups use live scenes.

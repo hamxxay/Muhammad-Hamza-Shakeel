@@ -1,10 +1,19 @@
-# Session 1
+# Phase 2 complete
+
+The homepage and WorkNest case study use the procedural scenes in src/components/three. Scene.tsx handles visibility, keyboard and touch targets, reduced motion and failure recovery. View.tsx loads Fiber and Drei, projects controls and animates the camera. office.ts provides five demonstration destinations. products.ts provides four glass layers, phone focus and the laptop screen cycle. See ASSETS.md for provenance and fallback generation.
+
+Dynamic imports, instanced furniture, capped adaptive pixel ratio, quality tiers, limited shadows and visibility gates reduce GPU work. Scenes remount on viewport reentry. Reduced motion and missing WebGL show stills. Physical device frame rates and memory have not been benchmarked.
+
+Chrome checks passed at 360, 390, 430, 768, 1024, 1440 and 1920px using node scripts/scenes.mjs. Covered keyboard and emulated taps, canvas resizing, case study illustrations, console errors and WebGL fallback. npm run responsive covered the Phase 1 widths including 320px with reduced motion. Typecheck, lint and production build passed. See artifacts/session-2.
+
+Phase 3 starts with ANIMATION_MANIFEST.md. Drive each data-scene element's data-progress from 0 to 1 to control camera depth and zoom, layer assembly and phone offset. Reuse Preview.tsx with a project slug for row hover. Currently mounted in the four case studies. Connect verified contribution data separately. No booking or admin service is connected.
+
+## Session 1 archive
 Implemented the responsive homepage, disclosures, mobile navigation, CV download, five static project pages and contact links. Next App Router renders server components with a client navigation toggle. npm run dev serves localhost:3000.
 
 - Edit verified content in src/data/profile.ts and types in src/types/index.ts. Routes live under src/app and reusable sections under src/components.
 - The original PDF is in public/documents. Art Auction and Smart Kitchen in public/projects are generated interface concepts. They do not document the actual UI.
 - TypeScript, ESLint and production build passed. scripts/responsive.mjs checks Chrome at 320, 390, 768, 1024, 1440 and 1920px, including project routes, horizontal overflow, mobile navigation and disclosures. Homepage captures live in artifacts/session-1.
 - Compared with references/homepage-mockup.png. Adjusted tablet CV action and mobile device spacing. The design follows the CV where the mockup differs.
-- Start Session 2 in src/components/three/Scene.tsx. Replace CSS windows into public/images/homepage-mockup.png with independent office, stack and device assets. Current artwork softens at large sizes. Preserve aspect ratios and fallback support.
 - Session 3 connects src/components/sections/Activity.tsx to verified GitHub days. The neutral pattern represents unavailable data. Follow ANIMATION_MANIFEST.md for movement and interactions.
 - Session 4 covers cross-browser, accessibility and performance audits.

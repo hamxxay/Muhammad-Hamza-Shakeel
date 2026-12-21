@@ -1,6 +1,6 @@
 import { chromium } from "playwright";
 import { mkdir } from "node:fs/promises";
-const folder = "artifacts/session-1";
+const folder = "artifacts/session-2";
 await mkdir(folder, { recursive: true });
 const browser = await chromium.launch({ channel: "chrome" });
 try {
@@ -8,6 +8,7 @@ try {
     baseURL: process.env.PREVIEW_URL || "http://localhost:3000",
   });
   const errors = [];
+  await page.emulateMedia({ reducedMotion: "reduce" });
   page.on("pageerror", (e) => errors.push(e.message));
   for (const width of [320, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: width < 700 ? 844 : 1000 });

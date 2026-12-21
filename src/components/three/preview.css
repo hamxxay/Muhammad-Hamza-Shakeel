@@ -1,0 +1,69 @@
+.preview button {
+  width: 100%;
+  aspect-ratio: 740/400;
+  perspective: 950px;
+  background: radial-gradient(ellipse, #23282b, transparent 72%);
+}
+.preview button > svg {
+  width: 100%;
+  transition: transform 0.45s;
+}
+.preview button:is(:hover, :focus-visible) > svg {
+  transform: rotateY(-6deg) scale(1.02);
+}
+.preview .float {
+  animation: float 4s ease-in-out infinite alternate;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+.preview g:nth-child(even) .float {
+  animation-delay: -2s;
+}
+.preview .flow {
+  stroke-dasharray: 9 12;
+  animation: flow 1.5s linear infinite;
+}
+.preview .curve {
+  stroke-dasharray: 500;
+  animation: curve 5s ease infinite;
+}
+.preview .sun {
+  animation: sun 5s ease-in-out infinite alternate;
+}
+@keyframes float {
+  from {
+    transform: translateY(-7px) rotate(-2deg);
+  }
+  to {
+    transform: translateY(7px) rotate(2deg);
+  }
+}
+@keyframes flow {
+  to {
+    stroke-dashoffset: -84;
+  }
+}
+@keyframes sun {
+  to {
+    transform: translate(65px, -15px);
+  }
+}
+@keyframes curve {
+  0% {
+    stroke-dashoffset: 500;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview button svg,
+  .preview svg * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .preview button:is(:hover, :focus-visible) > svg {
+    transform: none;
+  }
+}

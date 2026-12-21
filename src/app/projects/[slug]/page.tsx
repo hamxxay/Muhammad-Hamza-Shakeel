@@ -4,6 +4,7 @@ import Link from "next/link";
 import { projects } from "@/data/profile";
 import { Container, Button } from "@/components/ui";
 import { Scene } from "@/components/three/Scene";
+import { Preview } from "@/components/three/Preview";
 export const generateStaticParams = () =>
   projects.map(({ slug }) => ({ slug }));
 export default async function Study({
@@ -24,6 +25,7 @@ export default async function Study({
         <h1>{p.name}</h1>
         <p>{p.overview}</p>
         <small>{p.stack}</small>
+        {!p.url && <Preview slug={slug}/>}
         {p.concept && (
           <figure>
             <Image
