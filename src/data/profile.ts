@@ -29,9 +29,9 @@ export const profile = {
 export const jobs: Job[] = [
   [
     "Web & Mobile App Developer",
-    "Shazad Adil & Co",
+    "Shazad Adil & Co · Islamabad, Pakistan",
     "Jan 2026 – Present",
-    "I build interactive dashboards for client companies and maintain React and React Native apps. I work with the team in Git to fix bugs, ship features and improve frontend performance.",
+    "I helped build interactive dashboards tailored to each client’s business data and worked with the team to revamp the front end of Eaccounting360, an ERP system. I build and maintain responsive web apps in React.js and mobile apps in React Native using reusable components. My team uses Git to collaborate on bug fixes, new features and frontend performance improvements.",
   ],
   [
     "Data Visualization Associate Intern",
