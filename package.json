@@ -1,0 +1,39 @@
+{
+  "name": "mhs-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit",
+    "responsive": "node scripts/responsive.mjs"
+  },
+  "dependencies": {
+    "next": "16",
+    "react": "19",
+    "react-dom": "19",
+    "gsap": "latest",
+    "@gsap/react": "latest",
+    "motion": "latest",
+    "lenis": "latest",
+    "three": "latest",
+    "@react-three/fiber": "latest",
+    "@react-three/drei": "latest",
+    "lucide-react": "latest",
+    "simple-icons": "11",
+    "geist": "latest"
+  },
+  "devDependencies": {
+    "typescript": "5",
+    "@types/node": "latest",
+    "@types/react": "latest",
+    "@types/react-dom": "latest",
+    "@types/three": "latest",
+    "eslint": "9",
+    "eslint-config-next": "16",
+    "tailwindcss": "4",
+    "@tailwindcss/postcss": "4",
+    "playwright": "latest",
+    "vitest": "latest"
+  }
+}

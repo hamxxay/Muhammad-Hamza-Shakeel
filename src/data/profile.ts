@@ -1,0 +1,129 @@
+import type { Job, Project } from "@/types";
+export const profile = {
+  name: "Muhammad Hamza Shakeel",
+  title: "Associate Software Engineer",
+  location: "Islamabad, Pakistan",
+  about: "I build web and mobile apps, from database design to deployment.",
+  email: "Hamza.muhammad9181@gmail.com",
+  linkedin: "https://www.linkedin.com/in/muhammad-hamza-shakeel",
+  github: "https://github.com/hamxxay",
+  degree: ["BS in Computer Science", "IQRA University", "2021 – 2025"],
+  certificates: [
+    [
+      "Machine Learning Specialization",
+      "DeepLearning.AI / Stanford University",
+    ],
+    ["Natural Language Processing Specialization", "DeepLearning.AI"],
+    ["Google AI Essentials", "Google"],
+  ],
+  skills: {
+    Languages: "JavaScript, TypeScript, C#, Java, C++, Dart, SQL, HTML/CSS",
+    Backend:
+      "ASP.NET, PostgreSQL, Supabase, Firebase, REST API design and integration, authentication flows, cloud-hosted backends",
+    Practices:
+      "Object-oriented programming, data structures and algorithms, Git, GitHub, Agile, Scrum, debugging, code review",
+    "Data & ML":
+      "scikit-learn, TensorFlow, PyTorch, Pandas, NumPy, Matplotlib, Google Looker Studio",
+  },
+};
+export const jobs: Job[] = [
+  [
+    "Web & Mobile App Developer",
+    "Shazad Adil & Co",
+    "Jan 2026 – Present",
+    "I build interactive dashboards for client companies and maintain React and React Native apps. I work with the team in Git to fix bugs, ship features and improve frontend performance.",
+  ],
+  [
+    "Data Visualization Associate Intern",
+    "Excelerate",
+    "Aug 2025 – Sep 2025",
+    "I cleaned and analyzed raw datasets with a cross-functional team and presented findings to stakeholders through dashboards.",
+  ],
+  [
+    "IELTS & OET Invigilator",
+    "AEO Pakistan",
+    "Oct 2022 – Present",
+    "I coordinate exam-day logistics and handle test materials securely under international testing protocols.",
+  ],
+];
+export const projects: Project[] = [
+  {
+    slug: "worknest",
+    name: "WorkNest",
+    line: "Live multi-branch workspace booking platform.",
+    stack: "Angular · SQL Server · REST APIs",
+    url: "https://worknestpk.com/",
+    overview:
+      "WorkNest handles desk and office bookings for coworking spaces across multiple branches.",
+    sections: {
+      Role: "I designed, built and deployed the platform, from the database schema to the frontend.",
+      Challenge:
+        "Each branch needs to manage its own seating layout and assign workspaces to bookings.",
+      Architecture:
+        "The Angular frontend communicates with a REST API layer backed by a relational SQL Server database.",
+      Features:
+        "Administrators can configure seat layouts and manage multiple branches. The system assigns desks and offices automatically.",
+    },
+  },
+  {
+    slug: "art-auction",
+    name: "Art Auction",
+    line: "Real-time bidding · Flutter & Supabase",
+    stack: "Flutter · Supabase (PostgreSQL)",
+    concept: "Artwork discovery and live bidding",
+    overview:
+      "A mobile marketplace where artists can sell artwork and buyers can bid in real time.",
+    sections: {
+      Challenge:
+        "Buyers need to see the artwork and follow changing bids during an auction.",
+      Solution:
+        "The app combines secure sign-in, cloud storage for artwork images and live bidding.",
+      Architecture: "The Flutter app uses Supabase with PostgreSQL.",
+    },
+  },
+  {
+    slug: "smart-kitchen",
+    name: "Smart Kitchen",
+    line: "Recipe recommendations · Flutter & Firebase",
+    stack: "Flutter · Firebase · Edamam REST API · GetX",
+    concept: "Grocery selection and a recommended recipe",
+    overview:
+      "Smart Kitchen suggests recipes based on groceries people already have.",
+    sections: {
+      Challenge:
+        "A recipe can match the available ingredients and still conflict with an allergy or dietary preference.",
+      Solution:
+        "The app considers groceries, health labels and allergies together when recommending recipes.",
+      Architecture:
+        "The Flutter app integrates the Edamam REST API and uses Firebase and GetX.",
+    },
+  },
+  {
+    slug: "whatsapp-lead-qualification",
+    name: "WhatsApp Lead Qualification",
+    line: "n8n · WhatsApp Cloud API",
+    stack: "n8n · WhatsApp Cloud API · Google Sheets",
+    overview:
+      "An automated workflow sorts incoming WhatsApp inquiries by lead priority.",
+    sections: {
+      Problem: "Incoming inquiries required manual triage.",
+      Solution:
+        "An n8n workflow classifies leads as Hot, Warm or Cold in real time.",
+      Outcome: "Automated classification reduced manual triage.",
+    },
+  },
+  {
+    slug: "solar-energy-forecasting",
+    name: "Solar Energy Forecasting",
+    line: "12% lower MAE vs. baseline",
+    stack: "Python · scikit-learn · Pandas",
+    overview:
+      "An ensemble model forecasts solar generation using five years of historical data.",
+    sections: {
+      Challenge: "Improve forecast accuracy against baseline models.",
+      Solution: "I trained an ensemble regressor using stacking and voting.",
+      Outcome:
+        "Mean absolute error (MAE) was 12% lower than the baseline models.",
+    },
+  },
+];
