@@ -17,7 +17,7 @@ try {
     const routes = await page
       .locator('a[href^="/projects/"]')
       .evaluateAll((links) => links.map((a) => a.pathname));
-    if (routes.length !== 5) throw Error("Missing projects");
+    if (routes.length !== 6) throw Error("Missing projects");
     async function check() {
       const extra = await page.evaluate(
         () => document.documentElement.scrollWidth - innerWidth,

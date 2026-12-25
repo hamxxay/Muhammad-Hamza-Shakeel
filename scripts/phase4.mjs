@@ -11,6 +11,7 @@ await mkdir(folder, { recursive: true });
 const routes = [
   "/",
   "/projects/worknest",
+  "/projects/openstudio-ai",
   "/projects/art-auction",
   "/projects/smart-kitchen",
   "/projects/whatsapp-lead-qualification",

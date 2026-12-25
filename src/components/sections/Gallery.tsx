@@ -3,19 +3,18 @@ import { useState } from "react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { asset } from "@/lib/site";
-const screens = [
-  ["1440", "Website", "WorkNest public homepage"],
-  ["390", "Mobile", "WorkNest mobile homepage"],
-  ["admin", "Dashboard", "Admin dashboard reconstruction · Sample data"],
-  ["org", "Staff chart", "Staff chart reconstruction · Sample data"],
-];
-export function Gallery() {
+import type { Project } from "@/types";
+export function Gallery({
+  slug,
+  name,
+  screens,
+}: Pick<Project, "slug" | "name"> & Required<Pick<Project, "screens">>) {
   const [index, select] = useState(0);
   const reduced = useReducedMotion();
   const [id, , caption] = screens[index];
   return (
     <figure className="gallery">
-      <div role="group" aria-label="WorkNest screenshots">
+      <div role="group" aria-label={name + " screenshots"}>
         {screens.map(([key, title], i) => (
           <button
             key={key}
@@ -37,7 +36,7 @@ export function Gallery() {
           unoptimized
           fill
           alt={caption}
-          src={asset("/projects/worknest-" + id + ".webp")}
+          src={asset("/projects/" + slug + "-" + id + ".webp")}
         />
       </motion.div>
       <figcaption aria-live="polite">{caption}</figcaption>

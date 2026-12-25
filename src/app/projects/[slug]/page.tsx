@@ -60,13 +60,9 @@ export default async function Study({
         <h1>{p.name}</h1>
         <p className="lead">{p.overview}</p>
         <small className="tools">{p.stack}</small>
-        {!p.url && <Preview slug={slug}/>}
-        {p.url && (
-          <>
-            <Scene name="devices" />
-            <Button href={p.url}>Visit {p.name} ↗</Button>
-          </>
-        )}
+        {/* The devices scene shows WorkNest screens. */}
+        {slug === "worknest" ? <Scene name="devices" /> : <Preview slug={slug}/>}
+        {p.url && <Button href={p.url}>Visit {p.name} ↗</Button>}
         {Object.entries(p.sections).map(([label, value]) => (
           <section key={label}>
             <h2 className="label">{label}</h2>
@@ -79,7 +75,7 @@ export default async function Study({
           {i>0&&<svg viewBox="0 0 100 12" aria-hidden><path d="M0 6H96" stroke="currentColor"/><path className="pulse" d="M0 6H96" strokeWidth="3" stroke="var(--lime)"/><path d="M90 1L98 6L90 11" stroke="var(--lime)" fill="none"/></svg>}
           <span>{node}</span></li>)}</ol>
         </section>
-        {p.url&&<Gallery/>}
+        {p.screens&&<Gallery slug={slug} name={p.name} screens={p.screens}/>}
         {p.concept && <figure>
             <Image src={asset("/projects/" + slug + ".webp")} alt={p.concept} width={1536} height={1024} sizes="(max-width: 1087px) 92vw, 1000px"/>
             <figcaption>{p.concept}</figcaption>

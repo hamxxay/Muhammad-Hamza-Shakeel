@@ -55,6 +55,12 @@ export const projects: Project[] = [
     line: "Coworking space management platform with a fully integrated CRM.",
     stack: "Angular · SQL Server · REST APIs",
     url: "https://worknestpk.com/",
+    screens: [
+      ["1440", "Website", "WorkNest public homepage"],
+      ["390", "Mobile", "WorkNest mobile homepage"],
+      ["admin", "Dashboard", "Admin dashboard reconstruction · Sample data"],
+      ["org", "Staff chart", "Staff chart reconstruction · Sample data"],
+    ],
     overview:
       "WorkNest combines a fully integrated CRM with desk and office booking across multiple coworking branches.",
     sections: {
@@ -69,6 +75,36 @@ export const projects: Project[] = [
         "Staff use the CRM to track leads and manage customer relationships. In the same portal, they manage quotations, bookings, rent schedules and billing. The dashboard shows occupancy and active bookings, and the staff chart shows reporting relationships.",
       Outcome:
         "I deployed WorkNest across multiple coworking branches so staff can manage customer relationships and workspace bookings in one place.",
+    },
+  },
+  {
+    slug: "openstudio-ai",
+    flow: ["CSV in the browser", "Python in WebAssembly", "Models & reports"],
+    name: "OpenStudio AI",
+    line: "Machine learning in the browser · Python & WebAssembly",
+    stack: "Next.js · React · TypeScript · Python · WebAssembly (Pyodide)",
+    url: "https://openstudio-ai.vercel.app",
+    screens: [
+      ["home", "Website", "OpenStudio AI homepage with the Iris sample"],
+      ["models", "Model Arena", "Six algorithms compared on the Iris sample"],
+      ["unsupervised", "Clusters", "K-means clusters in the Unsupervised Studio"],
+      ["research", "Research", "Benchmark results on 30 public datasets"],
+    ],
+    overview:
+      "OpenStudio AI trains, compares and explains machine learning models on a CSV file without uploading the data.",
+    sections: {
+      Challenge:
+        "Comparing models usually means setting up Python or sending data to a server. It is also easy to trust a score that comes from leaked data.",
+      Solution:
+        "I built a studio that runs the whole experiment on the user’s device. It can split data at random, by group or by time, and its pipeline builder refuses steps that would leak data.",
+      Architecture:
+        "The interface is a static Next.js export. A web worker runs the Python engine through Pyodide, so no application server is needed. The engine contains compact implementations of the algorithms, checked against scikit-learn.",
+      Features:
+        "Users can compare seven algorithms, see which features a model relies on and predict new rows. They can also explore clusters without a target column, and export a report or a Python project that repeats the run.",
+      Outcome:
+        "The app is live with three case studies on real data. I benchmarked it on 30 public datasets and published the results, including where FLAML and AutoGluon score higher.",
+      Limits:
+        "Files can have up to 2,000 rows and 30 columns. The app is meant for learning and small experiments, not high-stakes decisions.",
     },
   },
   {

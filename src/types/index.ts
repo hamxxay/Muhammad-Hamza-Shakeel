@@ -8,6 +8,8 @@ export interface Project {
   sections: Record<string, string>;
   url?: string;
   concept?: string;
+  // Images at public/projects/<slug>-<id>.webp
+  screens?: [id: string, title: string, caption: string][];
 }
 export type Contribution = {
   date: string;

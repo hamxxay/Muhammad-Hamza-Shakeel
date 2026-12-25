@@ -143,7 +143,7 @@ async function check(p, width) {
   console.log(width, "home");
   const y = await p.evaluate(() => scrollY);
   await find(".row").click();
-  await p.waitForURL("**/projects/art-auction");
+  await p.waitForURL("**/projects/openstudio-ai");
   await find(".diagram").waitFor();
   await p.goBack();
   await p.waitForURL(homeAnchor("#work"));
@@ -156,6 +156,7 @@ async function check(p, width) {
     await find(".feature a").click();
     for (const name of [
       "worknest",
+      "openstudio-ai",
       "art-auction",
       "smart-kitchen",
       "whatsapp-lead-qualification",

@@ -223,6 +223,73 @@ function Solar({ alternate }: { alternate: boolean }) {
     </>
   );
 }
+function Studio({ alternate }: { alternate: boolean }) {
+  return (
+    <>
+      <g className="float">
+        <rect x="40" y="96" width="176" height="208" rx="14" fill="#1a201f" stroke="#666" />
+        <text x="62" y="134" fill="#d0ff00">
+          CSV
+        </text>
+        {Array.from({ length: 15 }, (_, i) => (
+          <rect
+            key={i}
+            x={62 + (i % 3) * 46}
+            y={156 + Math.floor(i / 3) * 26}
+            width="36"
+            height="12"
+            rx="3"
+            fill={i % 3 === 2 ? "#d0ff00" : "#59605d"}
+          />
+        ))}
+      </g>
+      <path className="flow" d="M226 200H300" stroke="#d0ff00" strokeWidth="3" />
+      <rect x="310" y="40" width="392" height="320" rx="18" fill="#1a201f" stroke="#666" />
+      <path d="M310 84H702" stroke="#666" />
+      {[334, 354, 374].map((x) => (
+        <circle key={x} cx={x} cy="62" r="5" fill="#737a77" />
+      ))}
+      <text x="400" y="70" fontSize="19" fill="#bbb">
+        {alternate ? "Clusters" : "Model comparison"}
+      </text>
+      {alternate
+        ? Array.from({ length: 42 }, (_, i) => {
+            const group = i % 3;
+            const step = Math.floor(i / 3);
+            const angle = step * 2.4;
+            const reach = 13 * Math.sqrt(step);
+            return (
+              <circle
+                key={i}
+                cx={[408, 520, 618][group] + Math.cos(angle) * reach * 1.2}
+                cy={[282, 168, 268][group] + Math.sin(angle) * reach}
+                r="6"
+                fill={["#d0ff00", "#ff9068", "#abc2b2"][group]}
+              />
+            );
+          })
+        : [640, 604, 588, 540, 498].map((x, i) => (
+            <g key={x}>
+              <path d={`M344 ${126 + i * 48}H670`} stroke="#3c4341" />
+              <path
+                d={`M${x - 92} ${126 + i * 48}H${x}`}
+                stroke={i ? "#abc2b2" : "#d0ff00"}
+                strokeWidth="4"
+              />
+              <circle
+                cx={x - 92}
+                cy={126 + i * 48}
+                r="8"
+                fill="#1a201f"
+                stroke={i ? "#abc2b2" : "#d0ff00"}
+                strokeWidth="3"
+              />
+              <circle cx={x} cy={126 + i * 48} r="9" fill={i ? "#abc2b2" : "#d0ff00"} />
+            </g>
+          ))}
+    </>
+  );
+}
 export default function Artwork({
   slug,
   alternate,
@@ -232,13 +299,15 @@ export default function Artwork({
 }) {
   const id = useId();
   const Illustration =
-    slug === "art-auction"
-      ? Gallery
-      : slug === "smart-kitchen"
-        ? Kitchen
-        : slug === "whatsapp-lead-qualification"
-          ? Workflow
-          : Solar;
+    slug === "openstudio-ai"
+      ? Studio
+      : slug === "art-auction"
+        ? Gallery
+        : slug === "smart-kitchen"
+          ? Kitchen
+          : slug === "whatsapp-lead-qualification"
+            ? Workflow
+            : Solar;
   return (
     <svg
       viewBox="0 0 740 400"
