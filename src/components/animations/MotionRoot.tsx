@@ -99,9 +99,7 @@ export function MotionRoot() {
         window.scrollTo(0, fromProject.y);
         main
           .querySelector<HTMLElement>(
-            fromProject.slug === "worknest"
-              ? ".feature a"
-              : '[data-preview="' + fromProject.slug + '"]',
+            'a[href*="/projects/' + fromProject.slug + '"]',
           )
           ?.focus({ preventScroll: true });
       } else if (routeChanged && !location.hash && !path.endsWith("/")) {

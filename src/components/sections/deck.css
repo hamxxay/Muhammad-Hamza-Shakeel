@@ -1,0 +1,148 @@
+/* Screens float in CSS 3D. --spread runs from 0 (stacked) to 1 (fanned out)
+   on scroll, and --x and --y follow the pointer. The defaults are the static
+   layout for reduced motion. */
+.deck {
+  --spread: 1;
+  --x: 0;
+  --y: 0;
+  container-type: inline-size;
+  position: relative;
+}
+.deck button {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.42;
+  perspective: 210cqw;
+  border-radius: 1em;
+}
+.deck button:before {
+  content: "";
+  position: absolute;
+  inset: 45% -8% -4%;
+  background: radial-gradient(closest-side, #d0ff0024, transparent);
+}
+.deck-stage,
+.pane {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.deck-stage {
+  inset: 0;
+  transform: rotateX(calc(9deg - var(--y) * 9deg))
+    rotateY(calc(-19deg + var(--x) * 13deg)) rotateZ(1.5deg);
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.pane {
+  --depth: 0;
+  left: 6%;
+  bottom: 5%;
+  width: 82%;
+  aspect-ratio: 1440/900;
+  transform: translate3d(
+    calc(var(--depth) * var(--spread) * 5cqw),
+    calc(var(--depth) * var(--spread) * -4.6cqw),
+    calc(var(--depth) * (3cqw + var(--spread) * 13cqw) * -1)
+  );
+  transition:
+    transform 0.9s cubic-bezier(0.3, 0.9, 0.3, 1),
+    opacity 0.6s;
+}
+.pane[data-depth="1"] {
+  --depth: 1;
+}
+.pane[data-depth="2"] {
+  --depth: 2;
+}
+.pane[data-depth="3"] {
+  --depth: 3;
+  opacity: 0;
+}
+.pane img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.5cqw;
+  /* The stacked shadows draw the edge of the slab. */
+  box-shadow:
+    inset 0 0 0 1px #ffffff40,
+    0 0 0 1px #6b7075,
+    1px 1px 0 1px #565b60,
+    2px 2px 0 1px #484d52,
+    3px 3px 0 1px #3a3f44,
+    4px 4px 0 1px #2c3034,
+    2cqw 4cqw 7cqw #000b;
+  transition: filter 0.9s;
+}
+.pane[data-depth="1"] img {
+  filter: brightness(0.62);
+}
+.pane:is([data-depth="2"], [data-depth="3"]) img {
+  filter: brightness(0.38);
+}
+.pane.phone {
+  left: -3%;
+  bottom: -2%;
+  width: 19%;
+  aspect-ratio: 390/805;
+  transform: translate3d(0, 0, calc(4cqw + var(--spread) * 13cqw));
+  animation: hover-phone 5s ease-in-out infinite alternate;
+}
+.phone img {
+  border-radius: 2.4cqw;
+  border: 0.55cqw solid #08090a;
+}
+.pane[data-sent="true"] {
+  animation: send-back 1.1s cubic-bezier(0.4, 0, 0.3, 1);
+}
+.deck-caption {
+  display: block;
+  position: relative;
+  text-align: center;
+  color: var(--color-sub);
+  font-size: 14px;
+  line-height: 1.35;
+  margin-top: 0.9em;
+}
+.feature .deck {
+  position: absolute;
+  top: 50%;
+  right: 4%;
+  width: 55%;
+  translate: 0 -56%;
+}
+.study .deck {
+  width: min(88%, 860px);
+  margin: 3em auto;
+}
+@keyframes hover-phone {
+  to {
+    translate: 0 -1.6cqw;
+  }
+}
+/* The front screen leaves towards the viewer and returns behind the others. */
+@keyframes send-back {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  45% {
+    transform: translate3d(-5cqw, 9cqw, 26cqw);
+    opacity: 0;
+  }
+  46% {
+    transform: translate3d(14cqw, -13cqw, -52cqw);
+    opacity: 0;
+  }
+}
+@media (max-width: 760px) {
+  .feature .deck {
+    top: auto;
+    bottom: 5%;
+    right: 8%;
+    width: 82%;
+    translate: none;
+  }
+  .deck-caption {
+    font-size: 13px;
+  }
+}

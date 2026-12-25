@@ -27,7 +27,7 @@ try {
   for (const touch of [false, true]) {
     const page = await create(touch);
     await page.goto("/");
-    for (const name of ["office", "stack", "devices"]) {
+    for (const name of ["office", "stack"]) {
       const scene = page.locator("." + name);
       await scene.evaluate((e) => e.scrollIntoView({ block: "center" }));
       const button = scene.locator("button").nth(name === "office" ? 1 : 0);
@@ -36,7 +36,7 @@ try {
       if (!touch || name === "office") {
         const region = await page
           .locator(
-            { office: ".hero", stack: "#about", devices: ".feature" }[name],
+            { office: ".hero", stack: "#about" }[name],
           )
           .boundingBox();
         await page.screenshot({
@@ -53,18 +53,6 @@ try {
       else await button.press("Enter");
       assert.equal(await button.getAttribute("aria-pressed"), "true");
       await page.waitForTimeout(350);
-      if (touch && name === "devices") {
-        const phone = scene.locator("button").last();
-        await phone.tap();
-        assert.equal(await phone.getAttribute("aria-pressed"), "true");
-      }
-      if (name === "devices" && !touch) {
-        for (const screen of ["dashboard", "org-chart"]) {
-          if (screen === "org-chart") await button.press("Enter");
-          await page.waitForTimeout(780);
-          await scene.screenshot({ path: folder + "/" + screen + ".png" });
-        }
-      }
       console.log(name, touch ? "touch" : "keyboard");
     }
     if (!touch) {

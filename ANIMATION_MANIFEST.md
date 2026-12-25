@@ -10,7 +10,7 @@ Use scoped refs. Preserve layout and keyboard access. Skip motion under reduced 
 07. Magnetic buttons — .action and contact link
 08. Custom desktop cursor — fine pointers only
 09. Floating previews — data-preview rows
-10. Laptop and phone — devices scene
+10. Floating project screens — .deck, CSS 3D with scroll-driven --spread
 11. Scroll parallax — scene interiors
 12. Infinite technology strip — .icons with hidden duplicates
 13. Exploded glass layers — stack scene

@@ -176,13 +176,6 @@ figcaption {
   width: 62%;
   height: 18%;
 }
-.devices button {
-  width: 49%;
-  height: 56%;
-}
-.devices button + button {
-  width: 18%;
-}
 .scene-label {
   position: absolute;
   bottom: 2%;
@@ -329,15 +322,8 @@ details p {
   font-size: min(2.45vw, 38px);
   line-height: 1.25;
 }
-.devices {
-  aspect-ratio: 513/322;
-  background-image: url("../../public/images/devices.webp");
-}
-.feature .devices {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 74%;
+.feature small {
+  text-wrap: balance;
 }
 .accent {
   color: var(--lime);
@@ -618,7 +604,7 @@ details p {
   .feature > div:last-child {
     width: 100%;
     margin-bottom: 0;
-    padding-bottom: 75%;
+    padding-bottom: 86%;
     pointer-events: none;
   }
   .feature a {
@@ -632,9 +618,6 @@ details p {
   }
   .feature p {
     font-size: 22px;
-  }
-  .feature .devices {
-    width: 100%;
   }
   .row {
     display: grid;

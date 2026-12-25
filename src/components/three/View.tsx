@@ -1,12 +1,10 @@
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useTexture } from "@react-three/drei";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import * as T from "three";
 import { dispose, ease } from "./materials";
 import { office } from "./office";
-import { stack, devices } from "./products";
+import { stack } from "./products";
 import type { SceneName } from "./Scene";
-import { asset } from "@/lib/site";
 type Props = {
   active: boolean;
   name: SceneName;
@@ -21,7 +19,6 @@ type Props = {
 const settings = {
   office: [17.8, -0.81, 0.432, 1],
   stack: [7.45, -Math.PI / 4, 0.33, 0.12],
-  devices: [12.55, 0.235, 0.215, 0.65],
 };
 function quality() {
   const memory =
@@ -32,16 +29,7 @@ function quality() {
     ? 1
     : 2;
 }
-type ModelProps = Props & { tier: number; textures?: T.Texture[] };
-function Screens(props: ModelProps) {
-  const textures = useTexture([
-    asset("/projects/worknest-1440.webp"),
-    asset("/projects/worknest-390.webp"),
-    asset("/projects/worknest-admin.webp"),
-    asset("/projects/worknest-org.webp"),
-  ]);
-  return <Model {...props} textures={textures} />;
-}
+type ModelProps = Props & { tier: number };
 function Model({
   name,
   index,
@@ -51,16 +39,10 @@ function Model({
   root,
   controls,
   tier,
-  textures,
 }: ModelProps) {
   const item = useMemo(
-    () =>
-      name === "devices"
-        ? devices(textures!, tier === 0)
-        : name === "office"
-          ? office(tier === 0)
-          : stack(),
-    [name, textures, tier],
+    () => (name === "office" ? office(tier === 0) : stack()),
+    [name, tier],
   );
   const motion = useRef({
     time: 0,
@@ -146,7 +128,6 @@ export default function View(props: Props) {
   const tier = useMemo(() => quality(), []);
   const shadow = props.name === "office" && tier > 0;
   const resolution = tier === 2 ? 1024 : 512;
-  const Content = props.name === "devices" ? Screens : Model;
   return (
     <Canvas
       frameloop={props.active ? "always" : "never"}
@@ -186,7 +167,7 @@ export default function View(props: Props) {
           color="#fff0d7"
         />
       )}
-      <Content {...props} tier={tier} />
+      <Model {...props} tier={tier} />
     </Canvas>
   );
 }

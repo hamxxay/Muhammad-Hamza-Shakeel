@@ -127,7 +127,13 @@ async function check(p, width) {
     "anchor top " + offset,
   );
   await view(p, ".feature");
-  await find(".devices button").waitFor();
+  for (const deck of await p.locator(".feature .deck").all()) {
+    await deck.evaluate((e) => e.scrollIntoView({ block: "center" }));
+    const caption = deck.locator(".deck-caption");
+    const before = await caption.innerText();
+    await deck.locator("button").press("Enter");
+    assert.notEqual(await caption.innerText(), before);
+  }
   await view(p, ".row");
   if (width === 1440) {
     await find(".row").hover();
@@ -143,7 +149,7 @@ async function check(p, width) {
   console.log(width, "home");
   const y = await p.evaluate(() => scrollY);
   await find(".row").click();
-  await p.waitForURL("**/projects/openstudio-ai");
+  await p.waitForURL("**/projects/art-auction");
   await find(".diagram").waitFor();
   await p.goBack();
   await p.waitForURL(homeAnchor("#work"));

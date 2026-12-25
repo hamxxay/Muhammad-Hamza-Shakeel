@@ -81,11 +81,12 @@ export const projects: Project[] = [
     slug: "openstudio-ai",
     flow: ["CSV in the browser", "Python in WebAssembly", "Models & reports"],
     name: "OpenStudio AI",
-    line: "Machine learning in the browser · Python & WebAssembly",
+    line: "Machine learning studio that runs entirely in the browser.",
     stack: "Next.js · React · TypeScript · Python · WebAssembly (Pyodide)",
     url: "https://openstudio-ai.vercel.app",
     screens: [
       ["home", "Website", "OpenStudio AI homepage with the Iris sample"],
+      ["390", "Mobile", "OpenStudio AI mobile homepage"],
       ["models", "Model Arena", "Six algorithms compared on the Iris sample"],
       ["unsupervised", "Clusters", "K-means clusters in the Unsupervised Studio"],
       ["research", "Research", "Benchmark results on 30 public datasets"],

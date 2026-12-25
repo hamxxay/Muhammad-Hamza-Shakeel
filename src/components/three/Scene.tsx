@@ -13,7 +13,6 @@ const scenes = {
     "Backend · ASP.NET Core, REST APIs",
     "Frontend · Angular, React, React Native",
   ],
-  devices: ["WorkNest · Admin preview with sample data", "WorkNest · Phone"],
 };
 export type SceneName = keyof typeof scenes;
 class Boundary extends Component<{ children: ReactNode; fail: () => void }> {
@@ -78,17 +77,7 @@ export function Scene({ name }: { name: SceneName }) {
     };
   }, []);
   const live = ready && active && !failed;
-  const labels =
-    name === "devices"
-      ? [
-          index === 0
-            ? "Dashboard · Sample data"
-            : index === 2
-              ? "Staff org chart · Sample data"
-              : "Show admin dashboard",
-          scenes.devices[1],
-        ]
-      : scenes[name];
+  const labels = scenes[name];
   const current = hover >= 0 ? hover : detail;
   return (
     <div
@@ -140,9 +129,7 @@ export function Scene({ name }: { name: SceneName }) {
             }}
             type="button"
             aria-label={label}
-            aria-pressed={
-              index === i || (name === "devices" && i === 0 && index === 2)
-            }
+            aria-pressed={index === i}
             onPointerEnter={(e) => {
               if (e.pointerType === "mouse") setHover(i);
             }}
@@ -152,17 +139,7 @@ export function Scene({ name }: { name: SceneName }) {
             }}
             onBlur={() => setHover(-1)}
             onClick={() => {
-              select(
-                name === "devices" && i === 0
-                  ? index === 0
-                    ? 2
-                    : index === 2
-                      ? -1
-                      : 0
-                  : name !== "office" && index === i
-                    ? -1
-                    : i,
-              );
+              select(name !== "office" && index === i ? -1 : i);
               show(i);
             }}
           />

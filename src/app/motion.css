@@ -755,6 +755,6 @@ nav a[aria-current] {
     display: none;
   }
 }
-html[data-paused] :is(.track, .preview *, .pulse) {
+html[data-paused] :is(.track, .preview *, .pulse, .pane) {
   animation-play-state: paused !important;
 }

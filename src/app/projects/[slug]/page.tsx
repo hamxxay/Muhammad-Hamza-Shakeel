@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { projects } from "@/data/profile";
 import { Container, Button } from "@/components/ui";
-import { Scene } from "@/components/three/Scene";
+import { Deck } from "@/components/sections/Deck";
 import { Preview } from "@/components/three/Preview";
 import { Gallery } from "@/components/sections/Gallery";
 import { asset } from "@/lib/site";
@@ -60,8 +60,7 @@ export default async function Study({
         <h1>{p.name}</h1>
         <p className="lead">{p.overview}</p>
         <small className="tools">{p.stack}</small>
-        {/* The devices scene shows WorkNest screens. */}
-        {slug === "worknest" ? <Scene name="devices" /> : <Preview slug={slug}/>}
+        {slug === "worknest" ? <Deck slug={slug} name={p.name} screens={p.screens!}/> : <Preview slug={slug}/>}
         {p.url && <Button href={p.url}>Visit {p.name} ↗</Button>}
         {Object.entries(p.sections).map(([label, value]) => (
           <section key={label}>

@@ -25,7 +25,7 @@ try {
     };
   });
   await page.goto("http://localhost:3000/?poster=1");
-  for (const name of ["office", "stack", "devices"]) {
+  for (const name of ["office", "stack"]) {
     const scene = page.locator('[data-scene="' + name + '"]');
 
     await scene.scrollIntoViewIfNeeded();

@@ -81,7 +81,6 @@ export function choreograph(main: HTMLElement) {
     });
   const office = main.querySelector<HTMLElement>(".office");
   const stack = main.querySelector<HTMLElement>(".stack");
-  const devices = main.querySelector<HTMLElement>(".feature .devices");
   if (office) {
     gsap.to(".hero small", {
       opacity: 0,
@@ -129,17 +128,21 @@ export function choreograph(main: HTMLElement) {
       onRefresh: set,
     });
   }
-  if (devices) {
-    const set = (st: ScrollTrigger) => {
-      devices.dataset.progress = String(st.progress);
-    };
-    ScrollTrigger.create({
-      trigger: devices,
-      start: "top 96%",
-      end: "bottom 34%",
-      onUpdate: set,
-      onRefresh: set,
-    });
+  for (const deck of all(".deck")) {
+    gsap.fromTo(
+      deck,
+      { "--spread": 0 },
+      {
+        "--spread": 1,
+        ease: "none",
+        scrollTrigger: {
+          trigger: deck,
+          start: "top 92%",
+          end: "center 55%",
+          scrub: true,
+        },
+      },
+    );
   }
 }
 export function desktop() {
